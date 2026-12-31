@@ -1,0 +1,1789 @@
+[
+  {
+    "rx": "^bejson",
+    "patch": {
+      "fileVisibleText": {
+        "b1": {
+          "steps": [
+            {
+              "html_unescape": {
+                "fixpoint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (bejson): display_equiv"
+  },
+  {
+    "rx": "^bejson",
+    "patch": {
+      "historyVisibleNames@/json/format/": {
+        "b1": {
+          "steps": [
+            {
+              "suffix_date_strip": "\\s+\\d{2}/\\d{2}/\\d{4}$"
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (bejson): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms/1/1@crm/deal/create": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms/1/1@crm/deal/details": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms/1/1@crm/deal/details@modal": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms/1/1@crm/deal/kanban": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms/1/1@crm/deal/kanban@modal": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms@crm/deal/create": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "pair_label": "Amount and currency"
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms@crm/deal/details": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "pair_label": "Amount and currency"
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms@crm/deal/details@modal": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "pair_label": "Amount and currency"
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms@crm/deal/kanban": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "pair_label": "Amount and currency"
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^bitrix24",
+    "patch": {
+      "forms@crm/deal/kanban@modal": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "pair_label": "Amount and currency"
+        }
+      }
+    },
+    "why": "display-equivalence rule (bitrix24): display_equiv"
+  },
+  {
+    "rx": "^brabio",
+    "patch": {
+      "grids/0/*/2": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "🔵": "○"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (brabio): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "result": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "resultHead": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "resultKV": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "keys_too": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "clipboard": {
+        "b1": {
+          "steps": [
+            {
+              "num_inline_fold": true
+            }
+          ],
+          "decl": {
+            "cmp": "num"
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "errors": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "⚠️",
+                  "⚠"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "errorStr": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "⚠️",
+                  "⚠"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "result": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "⚠️",
+                  "⚠"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "resultHead": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "−": "–"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^calculator_net",
+    "patch": {
+      "result": {
+        "b1": {
+          "decl": {
+            "list_join_ws": true
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (calculator_net): display_equiv"
+  },
+  {
+    "rx": "^codebeautify",
+    "patch": {
+      "favLabel": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "❤️",
+                  "♡",
+                  "❤",
+                  "♥"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codebeautify): display_equiv"
+  },
+  {
+    "rx": "^codebeautify",
+    "patch": {
+      "tableStr@time-sheet-calculator": {
+        "b1": {
+          "steps": [
+            {
+              "icon_ligature_words": {
+                "remove": "−",
+                "add": "+"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codebeautify): display_equiv"
+  },
+  {
+    "rx": "^codecogs",
+    "patch": {
+      "equation": {
+        "b1": {
+          "steps": [
+            {
+              "invisible_strip": [
+                "⁡"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codecogs): display_equiv"
+  },
+  {
+    "rx": "^codecogs",
+    "patch": {
+      "exportPanel/buttons": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "↓"
+                ],
+                "inline": true,
+                "eat_space": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codecogs): display_equiv"
+  },
+  {
+    "rx": "^codecogs",
+    "patch": {
+      "equationText": {
+        "b1": {
+          "steps": [
+            {
+              "nfkc_nows": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codecogs): display_equiv"
+  },
+  {
+    "rx": "^codecogs",
+    "patch": {
+      "predictor/items": {
+        "b1": {
+          "steps": [
+            {
+              "nfkc_nows": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (codecogs): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "&#39;": "'"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "&#39;": "'"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@sql-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "&#39;": "'"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@sql-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "&#39;": "'"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "<td></td>": "<td> </td>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "<td></td>": "<td> </td>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@sql-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "<td></td>": "<td> </td>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@sql-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "<td></td>": "<td> </td>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "tfoot_cell_join": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "tfoot_cell_join": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-json": {
+        "b1": {
+          "steps": [
+            {
+              "json_template_comma_nl": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-json": {
+        "b1": {
+          "steps": [
+            {
+              "json_template_comma_nl": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "num_trailing_zero_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-html": {
+        "b1": {
+          "steps": [
+            {
+              "num_trailing_zero_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@html-table-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "num_trailing_zero_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@html-table-to-csv": {
+        "b1": {
+          "steps": [
+            {
+              "num_trailing_zero_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultTextFull@csv-to-sql": {
+        "b1": {
+          "steps": [
+            {
+              "sql_grouped_num_unquote": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^convertcsv",
+    "patch": {
+      "resultText@csv-to-sql": {
+        "b1": {
+          "steps": [
+            {
+              "sql_grouped_num_unquote": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (convertcsv): display_equiv"
+  },
+  {
+    "rx": "^cssgradient",
+    "patch": {
+      "css": {
+        "b1": {
+          "steps": [
+            {
+              "line_number_col": "^[ \\t]*\\d+[ \\t]*\\n"
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (cssgradient): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_dayoffresult@/days/2026": {
+        "b1": {
+          "steps": [
+            {
+              "strip_prefix": [
+                "= "
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_hf-result@/": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_result1@/": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_convOutput@/firebase-push-id": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_convOutput@/ntp": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_convOutput@/uuid": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_jdResult@/julian-day": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_jdnResult@/julian-day": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_mjdResult@/julian-day": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_resultgw@/gps": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_resultle1@/ldap": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_resultle2@/ldap": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^epochconverter",
+    "patch": {
+      "out_results2t@/seconds-days-since-y0": {
+        "b1": {
+          "steps": [
+            {
+              "colon_space_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (epochconverter): display_equiv"
+  },
+  {
+    "rx": "^everdo",
+    "patch": {
+      "dialog/text": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "✓",
+                  "✎",
+                  "🗑"
+                ],
+                "inline": false,
+                "eat_space": false
+              }
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (everdo): display_equiv"
+  },
+  {
+    "rx": "^goodbudget",
+    "patch": {
+      "envelopes": {
+        "b1": {
+          "steps": [
+            {
+              "num_canon": true
+            }
+          ],
+          "leaf_keys": [
+            "total",
+            "balance",
+            "budget"
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (goodbudget): display_equiv"
+  },
+  {
+    "rx": "^goodbudget",
+    "patch": {
+      "txns@home": {
+        "b1": {
+          "steps": [
+            {
+              "nfkc_nows": true
+            }
+          ],
+          "leaf_keys": [
+            "amount"
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (goodbudget): display_equiv"
+  },
+  {
+    "rx": "^goodbudget",
+    "patch": {
+      "txns@home@search": {
+        "b1": {
+          "steps": [
+            {
+              "nfkc_nows": true
+            }
+          ],
+          "leaf_keys": [
+            "amount"
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (goodbudget): display_equiv"
+  },
+  {
+    "rx": "^html_cleaner",
+    "patch": {
+      "elementPath": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                "»": ">>"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (html_cleaner): display_equiv"
+  },
+  {
+    "rx": "^html_cleaner",
+    "patch": {
+      "source": {
+        "b1": {
+          "steps": [
+            {
+              "numeric_charref_decode": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (html_cleaner): display_equiv"
+  },
+  {
+    "rx": "^html_cleaner",
+    "patch": {
+      "sourceLines": {
+        "b1": {
+          "steps": [
+            {
+              "numeric_charref_decode": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (html_cleaner): display_equiv"
+  },
+  {
+    "rx": "^html_cleaner",
+    "patch": {
+      "clipboard": {
+        "b1": {
+          "steps": [
+            {
+              "numeric_charref_decode": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (html_cleaner): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@new_expense": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "pair_label": "When?"
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@entry_edit": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "pair_label": "When?"
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@new_transfer": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "pair_label": "When?"
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@new_income": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "pair_label": "When?"
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields/3/1@new_expense": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields/3/1@entry_edit": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields/3/1@new_income": {
+        "b1": {
+          "steps": [
+            {
+              "date_mdy_iso": true
+            }
+          ],
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/summary@new_expense": {
+        "b1": {
+          "steps": [
+            {
+              "newline_as_space": true
+            },
+            {
+              "char_map": {
+                "Summary - ": "Summary ",
+                " = ": " "
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/summary@entry_edit": {
+        "b1": {
+          "steps": [
+            {
+              "newline_as_space": true
+            },
+            {
+              "char_map": {
+                "Summary - ": "Summary ",
+                " = ": " "
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/summary@new_income": {
+        "b1": {
+          "steps": [
+            {
+              "newline_as_space": true
+            },
+            {
+              "char_map": {
+                "Summary - ": "Summary ",
+                " = ": " "
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "entry@entry": {
+        "b1": {
+          "decl": {
+            "card_layout_split": {
+              "split": [
+                "(.+\\S) ([€$£]\\s?-?[\\d.,]+)",
+                "(.+?)\\s*(Shares: \\d+)",
+                "(EXPENSE|INCOME|TRANSFER)(\\S.*)"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "entry@entry_edit": {
+        "b1": {
+          "decl": {
+            "card_layout_split": {
+              "split": [
+                "(.+\\S) ([€$£]\\s?-?[\\d.,]+)",
+                "(.+?)\\s*(Shares: \\d+)",
+                "(EXPENSE|INCOME|TRANSFER)(\\S.*)"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "overview/settle@overview": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "▣"
+                ],
+                "inline": true,
+                "eat_space": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@party_edit": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  " ●",
+                  " ⓘ",
+                  "●",
+                  "ⓘ"
+                ],
+                "inline": true,
+                "eat_space": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@party_new": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  " ●",
+                  " ⓘ",
+                  "●",
+                  "ⓘ"
+                ],
+                "inline": true,
+                "eat_space": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "form/fields@edit": {
+        "b1": {
+          "steps": [
+            {
+              "char_map": {
+                " ?": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "texts@party_delete": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "›"
+                ],
+                "inline": false,
+                "eat_space": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "overview/settle@overview": {
+        "b1": {
+          "decl": {
+            "list_join_as_space": {
+              "item_prefix": "#"
+            }
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^kittysplit",
+    "patch": {
+      "overview/settle@overview": {
+        "b1": {
+          "steps": [
+            {
+              "quote_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (kittysplit): display_equiv"
+  },
+  {
+    "rx": "^mdtotext",
+    "patch": {
+      "outputHtml": {
+        "b1": {
+          "steps": [
+            {
+              "html_ws_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (mdtotext): display_equiv"
+  },
+  {
+    "rx": "^mdtotext",
+    "patch": {
+      "clipboard": {
+        "b1": {
+          "steps": [
+            {
+              "html_ws_fold": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (mdtotext): display_equiv"
+  },
+  {
+    "rx": "^mdtotext",
+    "patch": {
+      "preview": {
+        "b1": {
+          "steps": [
+            {
+              "blockquote_edge_quote_strip": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (mdtotext): display_equiv"
+  },
+  {
+    "rx": "^seqdiagram",
+    "patch": {
+      "entries@sequence": {
+        "b1": {
+          "steps": [
+            {
+              "newline_as_space": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (seqdiagram): display_equiv"
+  },
+  {
+    "rx": "^tablesgen",
+    "patch": {
+      "options": {
+        "b1": {
+          "decl": {
+            "dict_common_keys": true
+          },
+          "path_exact": true
+        }
+      }
+    },
+    "why": "display-equivalence rule (tablesgen): display_equiv"
+  },
+  {
+    "rx": "^tablesgen",
+    "patch": {
+      "cellStyles": {
+        "b1": {
+          "steps": [
+            {
+              "transparent_white": true
+            }
+          ],
+          "leaf_keys": [
+            "backgroundColor"
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (tablesgen): display_equiv"
+  },
+  {
+    "rx": "^timecamp",
+    "patch": {
+      "filters": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "▦",
+                  "▥",
+                  "▤",
+                  "▾",
+                  "▶",
+                  "♙",
+                  "♲"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (timecamp): display_equiv"
+  },
+  {
+    "rx": "^timecamp",
+    "patch": {
+      "grids/0/rows": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "▦",
+                  "▥",
+                  "▤",
+                  "▾",
+                  "▶",
+                  "♙",
+                  "♲"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (timecamp): display_equiv"
+  },
+  {
+    "rx": "^toggl2",
+    "patch": {
+      "main@projects": {
+        "b1": {
+          "steps": [
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "▾",
+                  "▴",
+                  "⬇",
+                  "◆",
+                  "★",
+                  "⌃",
+                  "⌄",
+                  "＋",
+                  "📅",
+                  "◷",
+                  "⋮",
+                  "▶",
+                  "↑",
+                  "↓",
+                  "▦",
+                  "☰",
+                  "⚙",
+                  "▽",
+                  "▰",
+                  "━",
+                  "›",
+                  "‹",
+                  "↵",
+                  "ⓘ"
+                ],
+                "inline": true,
+                "eat_space": true
+              }
+            },
+            {
+              "icon_glyphs": {
+                "glyphs": [
+                  "$",
+                  "+",
+                  "−"
+                ],
+                "inline": false
+              }
+            },
+            {
+              "colon_ws_strip": true
+            }
+          ],
+          "decl": {
+            "reader_rejoin": {
+              "drop_empty": true,
+              "join_after": [
+                ":"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (toggl2): display_equiv"
+  },
+  {
+    "rx": "^toggl2",
+    "patch": {
+      "main@projects": {
+        "b1": {
+          "decl": {
+            "upper_fold": true
+          }
+        }
+      }
+    },
+    "why": "display-equivalence rule (toggl2): display_equiv"
+  },
+  {
+    "rx": "^tournify",
+    "patch": {
+      "refTables": {
+        "b1": {
+          "steps": [
+            {
+              "trailing_empty_cells_strip": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (tournify): display_equiv"
+  },
+  {
+    "rx": "^tournify",
+    "patch": {
+      "resultsTables": {
+        "b1": {
+          "steps": [
+            {
+              "result_row_canon": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (tournify): display_equiv"
+  },
+  {
+    "rx": "^webaim_contrast",
+    "patch": {
+      "addressQuery@checker": {
+        "b1": {
+          "steps": [
+            {
+              "query_canon": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (webaim_contrast): display_equiv"
+  },
+  {
+    "rx": "^webaim_contrast",
+    "patch": {
+      "addressQuery@linkchecker": {
+        "b1": {
+          "steps": [
+            {
+              "query_canon": true
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (webaim_contrast): display_equiv"
+  },
+  {
+    "rx": "^webaim_contrast",
+    "patch": {
+      "fgHex@checker": {
+        "b1": {
+          "steps": [
+            {
+              "strip_prefix": [
+                "#"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (webaim_contrast): display_equiv"
+  },
+  {
+    "rx": "^webaim_contrast",
+    "patch": {
+      "bgHex@checker": {
+        "b1": {
+          "steps": [
+            {
+              "strip_prefix": [
+                "#"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "why": "display-equivalence rule (webaim_contrast): display_equiv"
+  }
+]

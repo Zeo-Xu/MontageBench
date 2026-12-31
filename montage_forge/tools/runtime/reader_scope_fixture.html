@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- reader_scope_fixture.html — 「读取范围一致性自检」第二层:动态探针的标准 fixture 页。
+     在 stage 00 阶段由动态探针加载，用于验证四类常见读取边界情况：
+       ① 视口外内容 —— 必须读到;
+       ② display:none 节点 —— 必须**不**读到;
+       ③ 挂在模态 DOM 之外、画面却可见的浮层 —— 必须读到;
+       ④ 有 v1/v2 回退的字段 —— 可见性标记必须跟着**实际读到的那一路**走。
+     用法见 tools/runtime/reader_scope_probe.py 的 docstring。标记串是检查脚本的判据,**不要改动**。 -->
+<html lang="en"><head><meta charset="utf-8"><title>reader scope fixture</title>
+<style>
+  body { font: 14px/1.5 sans-serif; margin: 0; }
+  #spacer { height: 2400px; background: repeating-linear-gradient(#fff, #fff 40px, #f4f4f4 40px, #f4f4f4 80px); }
+  #t2-hidden { display: none; }
+  #modal { position: fixed; left: 80px; top: 80px; width: 420px; height: 260px; background: #fff; border: 2px solid #333; z-index: 10; padding: 12px; }
+  /* ③ 浮层挂在 <body> 下(不在 #modal 里),但几何上压在模态上、z-index 更高 → 画面可见 */
+  #t3-portal { position: fixed; left: 120px; top: 240px; width: 300px; background: #ffd; border: 1px solid #777; z-index: 20; padding: 8px; }
+  #t4-v1 { color: #333; }
+</style></head>
+<body>
+<h1>READER_SCOPE_FIXTURE_V1</h1>
+
+<div id="modal" role="dialog" aria-label="Fixture dialog">
+  <h2>Fixture dialog</h2>
+  <p id="modal-own">MODAL_OWN_TEXT_OK</p>
+  <!-- ② 隐藏节点就挂在模态里:克隆取 innerText 的读法会把它读出来(脱离页面的克隆不计 CSS) -->
+  <p id="t2-hidden">HIDDEN_MUST_NOT_READ</p>
+</div>
+
+<!-- ③ DOM 上在模态之外,画面上盖在模态上 -->
+<div id="t3-portal" role="menu">PORTAL_VISIBLE_OK</div>
+
+<!-- ④ v1 容器为空(旧读法读不到),真值在 v2 容器里 -->
+<div id="t4-wrap">
+  <div id="t4-v1" data-reader="v1"></div>
+  <div id="t4-v2" data-reader="v2">V2_FALLBACK_OK</div>
+</div>
+
+<div id="spacer"></div>
+<!-- ① 滚动 2400px 之后才进视口;不滚动也必须读到 -->
+<div id="t1-offview">OFFVIEW_OK</div>
+</body></html>

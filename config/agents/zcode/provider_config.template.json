@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "config": {
+    "providerConfigRules": {
+      "providerRules": [
+        {
+          "providerId": "<PROVIDER-ID>",
+          "providerName": "<PROVIDER-NAME>",
+          "config": {
+            "group": "<PROVIDER-GROUP>",
+            "access": {
+              "type": "<AUTH-TYPE>",
+              "apiKey": "<API-KEY>"
+            },
+            "api": {
+              "type": "<PROVIDER-TYPE>",
+              "baseUrl": "<API-URL>"
+            },
+            "personalModelIds": [
+              "glm-5.3-flash"
+            ]
+          }
+        }
+      ]
+    },
+    "modelConfigRules": {
+      "providerModelRules": [
+        {
+          "modelId": "glm-5.3-flash",
+          "config": {
+            "enabled": true
+          },
+          "providerId": "<PROVIDER-ID>"
+        }
+      ],
+      "manualProviderModelRules": []
+    },
+    "defaultModelSelection": {
+      "providerId": "<PROVIDER-ID>",
+      "modelId": "glm-5.3-flash",
+      "options": {
+        "reasoningLevel": "max"
+      }
+    }
+  }
+}

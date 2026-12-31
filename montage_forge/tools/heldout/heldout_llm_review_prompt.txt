@@ -1,0 +1,87 @@
+You are auditing ONE held-out test task of a GUI-app replication benchmark. Work only from the data below; do not call tools.
+
+## How the benchmark works
+- A model watched demo videos of the ORIGINAL app and built a REPLICA. Held-out tasks were never shown to it.
+- Grading replays the task's steps on the frozen replica and compares the replica's state snapshot at each checkpoint with
+  the ground truth (GT) recorded on the original app. A task passes when every step executes and every scoring assertion holds.
+- So a good held-out task must (1) actually test that a FUNCTION of the app works (processing, rules, persistence), not that
+  the replica echoes what was typed, and (2) have a GT that is the original app's NORMAL behaviour for what the task intends.
+
+## App context
+{APP_CONTEXT}
+
+## Definitions (use them exactly)
+Classify every full-value assertion (op eq / set_eq / in) in the scoring tests:
+- echo: the asserted value equals, or merely contains verbatim, literal text/values typed, pasted or selected by a step in the
+  SAME view, read back right after input without leaving the view. (Values that arrive via $CLIP = the clipboard content
+  produced earlier by the app are NOT echo — they test the data flow. A list whose ORDER was computed by the app is NOT echo.)
+- persist: a value the user entered, read back AFTER leaving the view (another page/file/tab, reload, reopen) — this tests
+  storage and IS substantive.
+- derived: a result computed by the app (output of a conversion/calculation, sorted/filtered list, count, generated text,
+  clipboard after a copy of a processed result, downloaded content, a setting's effect on other fields).
+- static: a value never changed during the task (initial/default/seed content).
+- aux: auxiliary display fields such as byte/char counters, status bars, whole-page text dumps, size info — keep them, but they
+  cannot be a test's only substantive assertion. The app context lists the fields this app marks as aux.
+- non_assertable_fields (in the task): fields whose field_class is presentation / shell / aux. Assertions on them are not scored
+  (the grader masks them). Count an existing one as aux; NEVER require one (see NON-ASSERTABLE FIELDS below).
+- redteam_voided (in the task, if present): tests already removed from scoring because the red-team shell also passes them
+  (reason given). They are not in scoring_tests on purpose; NEVER require them again (see RED-TEAM VOIDED ASSERTIONS below).
+- Robustness tasks (scope/kind "robust"): tests marked heldout_property hold PROPERTY assertions (output empty, output unchanged,
+  not an echo of the invalid input, an error is shown). Count them as derived; do not ask for exact output text there.
+has_substantive = at least one derived or persist assertion on a non-aux field.
+
+Operation ↔ assertion correspondence (op_assert_match): for each KEY operation the goal is about, an assertion of the right kind
+must check its effect at or after that step:
+  reorder → the order (full list value); toggle/option → the toggle state or its effect; transform → the output;
+  delete → absence (list value / count); cross-view (write here, read elsewhere) → an assertion on the READ side.
+  The assertion must be on a field NOT in non_assertable_fields; an effect visible only in non_assertable_fields is not testable
+  here, so it never makes op_assert_match false.
+op_missing: name the key operations whose effect is never asserted ("" if none; never name non_assertable_fields here).
+
+GT reasonableness (gt_ok):
+- "ok": the recorded states are the original app's normal behaviour for the stated goal. An app's own unusual but consistent
+  convention is "ok" (say so in gt_reason).
+- "wrong": the GT clearly does not show what the goal intends — a legal input produced no output, input truncated or
+  misplaced, typed text merged into another line, the result contradicts the goal, garbage strings (undefined, NaN,
+  [object Object]), a copy that copied nothing or the wrong thing.
+- "suspicious": likely but not certain to be such a problem (timing/debounce snapshot, cache not refreshed yet, focus unclear).
+Only flag CLEAR problems.
+
+tests_function: "yes" (the scoring assertions would catch a replica that implements the function wrongly), "partial", or "no".
+
+Incidental "used" steps:
+{LAYER_RULE}
+
+verdict — apply these thresholds:
+- "fix" if ANY of:
+  · more than 40% of the scoring tests only read back same-view input (their only full-value assertions are echo/static);
+  · a KEY operation has no corresponding assertion (op_assert_match = false) — an incidental "used" step (see above) is NOT a key operation,
+    and a missing assertion on a non_assertable_fields field is NEVER a reason for "fix" (nor is one that redteam_voided already lists);
+  · the GT problem is caused by how the STEPS were written — a shortcut typed as literal text, a newline/Enter not triggered,
+    focus lost so input landed elsewhere, a search/filter not cleared, text appended to the wrong line/position — even when
+    gt_ok is "wrong": this is fixable by rewriting the step and re-recording, so it is "fix", NOT "delete";
+  · gt_ok is "suspicious";
+  · a T (deep dependency) task has no assertion on the read side after leaving the view.
+- "delete" only if the ORIGINAL APP itself misbehaves on a legal input in a way no step change can avoid (a bug baked into GT),
+  or the task cannot be made to assert anything substantive (nothing is processed, stored or computed).
+- "keep" otherwise.
+fix_plan: concrete edit(s) for "fix"/"delete" (which step to rewrite and how, which assertion to add/remove at which step,
+what to re-record; never add an assertion on a non_assertable_fields field or one listed in redteam_voided); "" for keep.
+
+family: a short slug of the task's FLOW TEMPLATE so near-identical tasks get the SAME slug — lower case, words joined by
+"-", stages joined by "→", at most 6 stages, values removed, e.g. "create-item→transform→filter-view" or
+"new-entry→edit→convert-format→copy→paste".
+
+## Task
+{TASK_JSON}
+
+## Output
+Return ONLY one JSON object, no markdown fences:
+{"assertions_counts": {"echo": int, "persist": int, "derived": int, "static": int, "aux": int},
+ "has_substantive": bool,
+ "op_assert_match": bool, "op_missing": str,
+ "gt_ok": "ok" | "suspicious" | "wrong", "gt_reason": str,
+ "tests_function": "yes" | "partial" | "no", "tests_reason": str,
+ "verdict": "keep" | "fix" | "delete", "verdict_reason": str, "fix_plan": str,
+ "family": str}
+Keep every reason <= 40 words. Write reasons in Chinese.

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "model": "muse-spark-1.3",
+  "provider": "<PROVIDER>",
+  "endpoint_transport": {
+    "base_url": "<API-URL>",
+    "auth": "<AUTH-MODE>"
+  },
+  "reasoning_effort": "max",
+  "run": {
+    "subagent_delegation_mode": "auto",
+    "toolset": [
+      "read_file",
+      "search",
+      "write_file",
+      "edit_file",
+      "work_stop",
+      "work_list",
+      "powershell",
+      "powershell_input",
+      "get_goal",
+      "create_goal",
+      "update_goal",
+      "report_progress",
+      "subagent_spawn",
+      "subagent_status",
+      "subagent_send_message",
+      "subagent_wait",
+      "subagent_read_result",
+      "subagent_cancel"
+    ]
+  },
+  "agents": {
+    "execution_capacity": 9
+  },
+  "context_compaction": {
+    "provider_context_limit_tokens": 872000,
+    "soft_threshold": 0.401376
+  },
+  "telemetry": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "name": "Dependency Pattern Library",
+  "version": "1.0",
+  "status": "Reference taxonomy for Stage 2 dependency labeling and targeted gap probing (see standards/DEP_PATTERNS.md).",
+  "positioning": [
+    "This library is a reference taxonomy only — never a quota and never the primary discovery method.",
+    "Discover dependencies first through crawling, dataflow tracing, and effect footprints without consulting this library.",
+    "Consult this library only after primary discovery to label discovered edges and plan bounded targeted gap probes."
+  ],
+  "allowed_uses": [
+    {
+      "id": "U1",
+      "name": "Edge Labeling",
+      "text": "Assign category and pattern IDs to discovered dependency edges; edges matching no pattern stay labeled as novel patterns and are never dropped."
+    },
+    {
+      "id": "U2",
+      "name": "Targeted Gap Probing",
+      "text": "When recognition signals appear in an app without a matching edge, run at most 2 targeted probes per pattern (bounded to <=10% of dependency discovery Forge VM time)."
+    },
+    {
+      "id": "U3",
+      "name": "Task Design Reference",
+      "text": "Use pattern structure and generalization notes when designing Stage 3 showcase and Stage 4 held-out dependency tasks."
+    }
+  ],
+  "forbidden": [
+    "Never delete or downgrade a real-machine verified dependency because it differs from or looks rarer than a pattern here.",
+    "Never add a dependency without real-machine verification: a signal hit only schedules a probe.",
+    "Never treat this library as a coverage quota; coverage is measured strictly against the app's own verified dependency graph."
+  ],
+  "categories": [
+    {"id": 1, "name": "Create/Edit Data -> Appears in Other Views", "patterns": ["DP-01", "DP-02"]},
+    {"id": 2, "name": "Derived Statistics & Aggregations", "patterns": ["DP-03", "DP-04", "DP-05"]},
+    {"id": 3, "name": "Settings & Preferences -> Downstream Behavior", "patterns": ["DP-06", "DP-07", "DP-32"]},
+    {"id": 4, "name": "Mode / Tab Switch -> Available Controls & Output", "patterns": ["DP-08", "DP-09"]},
+    {"id": 5, "name": "Referential Integrity (Rename / Delete Cascades)", "patterns": ["DP-10", "DP-11"]},
+    {"id": 6, "name": "State-Machine Transitions (Complete / Archive / Trash / Lock)", "patterns": ["DP-12", "DP-13"]},
+    {"id": 7, "name": "Variables & Template Substitution", "patterns": ["DP-14", "DP-15"]},
+    {"id": 8, "name": "History, Recent Items & Undo/Redo Stack", "patterns": ["DP-16", "DP-17"]},
+    {"id": 9, "name": "Sort, Filter & Per-View State Persistence", "patterns": ["DP-18", "DP-19"]},
+    {"id": 10, "name": "Import/Export Round-Trip & App-Maintained Synced Copies", "patterns": ["DP-20", "DP-21", "DP-31"]},
+    {"id": 11, "name": "Search Index Propagation", "patterns": ["DP-22"]},
+    {"id": 12, "name": "Time, Scheduling & Date Bucketing", "patterns": ["DP-23", "DP-24"]},
+    {"id": 13, "name": "Version Control Workflows", "patterns": ["DP-25"]},
+    {"id": 14, "name": "Multi-Entity Batching, Merging & Accumulation", "patterns": ["DP-26"]},
+    {"id": 15, "name": "Persistence Across Reload / Reopen / Restart", "patterns": ["DP-27"]},
+    {"id": 17, "name": "Selection / Focus -> Target of Subsequent Operations", "patterns": ["DP-28"]},
+    {"id": 18, "name": "Session / Workspace / Account Identity -> Visible Data", "patterns": ["DP-29"]},
+    {"id": 19, "name": "Events & Due Dates -> Badges, Reminders & Notifications", "patterns": ["DP-30"]}
+  ],
+  "patterns": [
+    {
+      "id": "DP-01",
+      "name": "Create Entity -> Appears in Other Views",
+      "category": 1,
+      "dims": ["①", "⑦", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "New, Add, +, Create, Quick Add, Save",
+        "pages": "list, table, base, sidebar, collection, main, overview",
+        "doc_keywords": "appears as a new row, shows in the list, lists every, propagates, projection",
+        "storage_keys": "items, notes, files, list, symbols"
+      }
+    },
+    {
+      "id": "DP-02",
+      "name": "Edit Attribute -> Reorders Derived Projection (Group / Quadrant / Board Column)",
+      "category": 1,
+      "dims": ["①", "⑦", "⑤", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Priority, Stage, Status, Move to list, Column, Category",
+        "pages": "detail, matrix, board, kanban, summary, list",
+        "doc_keywords": "quadrant, column membership, enters all-items view, moves to, grouped by",
+        "storage_keys": "priority, stage, status, listId"
+      }
+    },
+    {
+      "id": "DP-03",
+      "name": "Cross-Record Aggregation (Count / Total / Percentage)",
+      "category": 2,
+      "dims": ["①", "③", "⑦"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Edit record, Bulk action, Billable toggle, Add entry",
+        "pages": "list, dashboard, report, summary, overview, statusbar",
+        "doc_keywords": "total, count, percentage, summary, statistics, conserves total, aggregate",
+        "storage_keys": "total, count, summary, aggregate"
+      }
+    },
+    {
+      "id": "DP-04",
+      "name": "Intra-Record Formula Derivation (Total / Balance / Unit Price x Qty)",
+      "category": 2,
+      "dims": ["①", "④", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Edit dialog, Save variable, Record payment, Amount, Quantity",
+        "pages": "dialog, account, overview, history, invoice",
+        "doc_keywords": "Total =, balance, kept across reload, partial payment",
+        "storage_keys": "field_, amount, balance, payments"
+      }
+    },
+    {
+      "id": "DP-05",
+      "name": "Structural Derivation (Table of Contents / Section Numbering / References)",
+      "category": 2,
+      "dims": ["①", "④", "⑦"],
+      "depth": "mid",
+      "signals": {
+        "controls": "Tab, Shift+Tab, Add block, Table of Contents, Heading level, Indent",
+        "pages": "editor, outline, toc, document, preview",
+        "doc_keywords": "table of contents, TOC, reference numbers, ordinals, heading level",
+        "storage_keys": "blocks, headings, toc, sections"
+      }
+    },
+    {
+      "id": "DP-06",
+      "name": "Preferences / Defaults -> Downstream or Post-Restart Behavior",
+      "category": 3,
+      "dims": ["①", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Theme, Options, Preferences, Settings, Unit, Load last file at startup",
+        "pages": "settings, preferences, options, main, startup",
+        "doc_keywords": "default, settings, preferences, remembers, unit, decimal, time zone, at startup",
+        "storage_keys": "theme, prefs, settings, unit, tz, config"
+      }
+    },
+    {
+      "id": "DP-07",
+      "name": "Input Rule Setting -> Affects Future Input Only (Non-Retroactive)",
+      "category": 3,
+      "dims": ["①", "④", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Editor preferences, Auto-capitalize, Autocomplete, Input rule",
+        "pages": "settings, editor",
+        "doc_keywords": "affects future input, without rewriting existing, auto-capitalize, autocomplete",
+        "storage_keys": "autoCapitalize, editorRules, prefs"
+      }
+    },
+    {
+      "id": "DP-32",
+      "name": "Validation Rules / Constraints -> Preview or Respondent View Behavior",
+      "category": 3,
+      "dims": ["①", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Validation, Required toggle, Rule editor, Constraint",
+        "pages": "editor, builder, preview, respondent, form",
+        "doc_keywords": "validation, required, custom rule, error message, constraint",
+        "storage_keys": "validation, rules, required"
+      }
+    },
+    {
+      "id": "DP-08",
+      "name": "Mode / Panel Toggle -> Available Controls & Workspace Layout",
+      "category": 4,
+      "dims": ["⑤", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Mode switch, Tab, Sidebar tab, Toggle panel, Ctrl+B",
+        "pages": "workspace, panel, sidebar, layout",
+        "doc_keywords": "mode, toggles, exposes, reveals, enabled, disabled, layout, kept across reload",
+        "storage_keys": "panel, mode, layout, sidebarTab"
+      }
+    },
+    {
+      "id": "DP-09",
+      "name": "Mode / Option Selection -> Conditional Output Calculation",
+      "category": 4,
+      "dims": ["⑤"],
+      "depth": "mid",
+      "signals": {
+        "controls": "Function, Flavor, Show step-by-step, Format, Algorithm",
+        "pages": "result, output, panel",
+        "doc_keywords": "once all, reveals, depending on, mode",
+        "storage_keys": "flavor, function, showSteps"
+      }
+    },
+    {
+      "id": "DP-10",
+      "name": "Rename / Move -> Synchronizes References & Hierarchy",
+      "category": 5,
+      "dims": ["③", "⑦", "①", "④"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Rename, Edit title, Drag, Indent, Move",
+        "pages": "detail, references, selector, breadcrumb, tree, group",
+        "doc_keywords": "rename, reference, backlink, relation, breadcrumb, parentage, relationships",
+        "storage_keys": "parentId, links, backlinks"
+      }
+    },
+    {
+      "id": "DP-11",
+      "name": "Delete Referenced Entity -> Cascades Removal from Referrers While Retaining Referrers",
+      "category": 5,
+      "dims": ["③", "⑥", "⑦"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Delete, Remove column, Remove tag, Remove attachment",
+        "pages": "sidebar, header, attachments, tasks, rows",
+        "doc_keywords": "removes its rendered labels, without deleting, cascade, in every row, remains",
+        "storage_keys": "tags, tagIds, columns, attachments"
+      }
+    },
+    {
+      "id": "DP-12",
+      "name": "Complete / Archive / Hide / Trash -> Moves Out of Active View, Restorable",
+      "category": 6,
+      "dims": ["⑥", "①", "⑦", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Complete, Archive, Hide All, Show All, Show completed, Restore, Trash",
+        "pages": "active, completed, archive, trash, recycle",
+        "doc_keywords": "complete, archive, restore, hidden, still lists, reopening, done",
+        "storage_keys": "completed, done, archived, isHidden, trashed, deletedAt"
+      }
+    },
+    {
+      "id": "DP-13",
+      "name": "Lifecycle Transition -> Changes Permitted Actions (Lock / Close / Read-Only / Publish)",
+      "category": 6,
+      "dims": ["⑥", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Close board, Lock, Unlock, Publish, Create release, Reopen",
+        "pages": "settings, menu, main, status, releases",
+        "doc_keywords": "read-only, reopen, locked, draft, closed, status",
+        "storage_keys": "status, closed, locked, state"
+      }
+    },
+    {
+      "id": "DP-14",
+      "name": "Placeholder Variables / Parameters -> Resolved on Use",
+      "category": 7,
+      "dims": ["①", "②", "⑤"],
+      "depth": "mid",
+      "signals": {
+        "controls": "Variables, Pre-request script, Path Variables, Environment, Label",
+        "pages": "variables, environment, request, result, output",
+        "doc_keywords": "variable, placeholder, replaced by, resolve, unresolved",
+        "storage_keys": "variables, env, pathParams, label"
+      }
+    },
+    {
+      "id": "DP-15",
+      "name": "Templates & System Messages -> Applied to New Instances or Preview",
+      "category": 7,
+      "dims": ["①", "⑦", "⑤"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Templates, Save as template, Apply template, Messages, Preset",
+        "pages": "settings, templates, library, instance, respondent, preview",
+        "doc_keywords": "template, preset, system message, respondent, snippet",
+        "storage_keys": "templates, presets, messages"
+      }
+    },
+    {
+      "id": "DP-16",
+      "name": "Undo / Redo Stack",
+      "category": 8,
+      "dims": ["④", "①"],
+      "depth": "mid",
+      "signals": {
+        "controls": "Undo, Redo, Ctrl+Z, Ctrl+Y, Clear",
+        "pages": "editor, output, stats, statusbar",
+        "doc_keywords": "undo, redo, reverses, restores the last change",
+        "storage_keys": "history, undoStack, past, future"
+      }
+    },
+    {
+      "id": "DP-17",
+      "name": "History / Recent / Activity Log",
+      "category": 8,
+      "dims": ["④", "①", "⑦"],
+      "depth": "deep",
+      "signals": {
+        "controls": "History, Recent, Activity, Comment, Revisions",
+        "pages": "main, history, recent, activity, log",
+        "doc_keywords": "history, recent, newest first, activity, revision, survives a restart",
+        "storage_keys": "history, recent, activity, revisions"
+      }
+    },
+    {
+      "id": "DP-18",
+      "name": "Per-View Configuration (Group / Filter / Sort / Hidden Columns) Kept Independently",
+      "category": 9,
+      "dims": ["⑤", "⑦", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Group by, Filter, Sort, Columns, Density, Hide column",
+        "pages": "views, table, board, list",
+        "doc_keywords": "filter, sort, group, column, hidden, keeps its own filter",
+        "storage_keys": "views, filter, sort, groupBy, hiddenColumns"
+      }
+    },
+    {
+      "id": "DP-19",
+      "name": "Data Change -> Recomputes Filtered / Sorted / Numbered Projection",
+      "category": 9,
+      "dims": ["⑤", "③", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Edit tags, Drag, Move to first, Reorder, Numbered list",
+        "pages": "editor, filtered, list, sorted",
+        "doc_keywords": "filtered projection, recomputes, ordinals, membership",
+        "storage_keys": "order, position, tags"
+      }
+    },
+    {
+      "id": "DP-20",
+      "name": "[Deprecated] Pure Copy -> Paste Clipboard Chain (Excluded as Non-Dependency NP-01)",
+      "category": 10,
+      "dims": ["②", "①"],
+      "depth": "deep",
+      "deprecated": true,
+      "signals": {
+        "controls": "Copy, Ctrl+C, Ctrl+V, Paste",
+        "pages": "tool, home, note, subtask",
+        "doc_keywords": "copy, paste, clipboard, then paste",
+        "storage_keys": "clipboard"
+      }
+    },
+    {
+      "id": "DP-21",
+      "name": "Export -> Re-Import Round-Trip Restores Original State",
+      "category": 10,
+      "dims": ["①", "②"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Export, Download, Save as, Print, Load file, Import",
+        "pages": "editor, converter, downloads, import",
+        "doc_keywords": "export, download, csv, import, print, file name, round trip",
+        "storage_keys": "title, exportFormat, downloads"
+      }
+    },
+    {
+      "id": "DP-31",
+      "name": "App-Maintained Synced Copy (Linked Source Relationship)",
+      "category": 10,
+      "dims": ["①", "③", "⑦"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Paste as synced, Copy synced block, Synced Content, Unsync, Editing Original",
+        "pages": "source, target, synced",
+        "doc_keywords": "synced, sync, linked copy, original, unsync",
+        "storage_keys": "syncedCopies, syncedFrom, sourceId"
+      }
+    },
+    {
+      "id": "DP-22",
+      "name": "Create / Rename / Delete / Edit Body -> Updates Search Results",
+      "category": 11,
+      "dims": ["⑦", "①", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Search, Filter, Query, Find, Lookup",
+        "pages": "editor, search, list, results",
+        "doc_keywords": "search, query, find, match your search, searchable, search result",
+        "storage_keys": "index, query, searchResults"
+      }
+    },
+    {
+      "id": "DP-23",
+      "name": "Time Field Edit -> Calendar / Week View / Derived Duration",
+      "category": 12,
+      "dims": ["①", "⑦", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Time picker, Date picker, Tomorrow, Calendar drag",
+        "pages": "day, week, tracker, detail, calendar",
+        "doc_keywords": "due, duration, schedule, timesheet, derived duration in week view",
+        "storage_keys": "start, end, due, duration"
+      }
+    },
+    {
+      "id": "DP-24",
+      "name": "Date Bucketing / Rollover / Due-Date Filtering (Today / Tomorrow / This Week)",
+      "category": 12,
+      "dims": ["⑤", "⑥", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Move to Tomorrow, Rollover, Due this week, Calendar source",
+        "pages": "list, today, tomorrow, calendar, upcoming",
+        "doc_keywords": "today, tomorrow, this week, rollover, overdue, scheduled",
+        "storage_keys": "scheduledDate, bucket, dueFilter"
+      }
+    },
+    {
+      "id": "DP-25",
+      "name": "Version Control Action -> Commit / Stage / Stash / Branch Views",
+      "category": 13,
+      "dims": ["④", "⑥", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Stage, Unstage, Commit, Stash, Delete, Branch Filter",
+        "pages": "workspace, commits, sidebar, branches, diff",
+        "doc_keywords": "commit, stash, branch, staged, merge, rebase, blame",
+        "storage_keys": "index, refs, stash, git"
+      }
+    },
+    {
+      "id": "DP-26",
+      "name": "Multi-Object Batch / Merge / Accumulation",
+      "category": 14,
+      "dims": ["③", "④", "①"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Multi-select, Merge, Bulk edit, Hide all, Submit",
+        "pages": "list, board, merged, summary",
+        "doc_keywords": "both, bulk, multiple, batch, cumulative, accumulate",
+        "storage_keys": "selection, cumulative, merged"
+      }
+    },
+    {
+      "id": "DP-27",
+      "name": "Persistence Across Reload / Reopen / Restart (Including URL-Encoded State)",
+      "category": 15,
+      "dims": ["①", "⑥"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Save, Autosave, Permalink, Share URL, Reload",
+        "pages": "main, reload, restart",
+        "doc_keywords": "reload, reopen, restart, saved, survive, refresh, permalink, URL query state",
+        "storage_keys": "localStorage, query, state, profile"
+      }
+    },
+    {
+      "id": "DP-28",
+      "name": "Selection / Focus -> Target of Subsequent Command",
+      "category": 17,
+      "dims": ["③", "⑤", "①"],
+      "depth": "mid",
+      "signals": {
+        "controls": "Select, Multi-select, Select all, Move Up, Delete, Caret",
+        "pages": "list, canvas, editor, result",
+        "doc_keywords": "selection, the selected, bulk action, caret, explicitly selected",
+        "storage_keys": "selectedIds, selection, focus, caret"
+      }
+    },
+    {
+      "id": "DP-29",
+      "name": "Session / Workspace / Account Identity -> Visible Data Scope",
+      "category": 18,
+      "dims": ["⑤", "③"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Login, Customer, Assignee, Current user, Switch workspace",
+        "pages": "login, account, workspace, filter",
+        "doc_keywords": "after login, signed in, current user, select workspace",
+        "storage_keys": "session, currentUser, customerId"
+      }
+    },
+    {
+      "id": "DP-30",
+      "name": "Dates / Reminders / Events -> Badges, Reminder Lists & Notification Panel",
+      "category": 19,
+      "dims": ["①", "⑥", "⑦"],
+      "depth": "deep",
+      "signals": {
+        "controls": "Dates, Add reminder, Clear reminder, Notifications, Bell",
+        "pages": "detail, card, reminders, notifications, agenda",
+        "doc_keywords": "badge, reminder, notification, unread, agenda, due",
+        "storage_keys": "reminders, badge, unread, notifications"
+      }
+    }
+  ]
+}

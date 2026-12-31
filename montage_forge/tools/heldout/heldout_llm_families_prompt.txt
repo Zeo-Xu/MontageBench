@@ -1,0 +1,12 @@
+You group held-out test tasks of ONE app into flow families. Do not call tools.
+
+A family = tasks that follow the same flow template: the same pages and the same key operations in the same order, differing
+only in typed values, item names or minor extra steps. Tasks that test a different function, a different option/mode, or a
+different order of operations belong to different families. A task with no close sibling is a family of its own.
+
+Each line below is: <task id> \t <anchor shown task> \t <family label written by the per-task reviewer>
+{ITEMS}
+
+Return ONLY one JSON object, no markdown fences:
+{"families": {"<task id>": "<family id like F001>", ...}, "names": {"<family id>": "<= 12 words describing the template"}}
+Every task id above must appear exactly once in "families".

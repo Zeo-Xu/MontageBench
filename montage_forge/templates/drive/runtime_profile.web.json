@@ -1,0 +1,27 @@
+{
+  "schema_version": "stage5.runtime_profile.v1",
+  "app_id": "REPLACE_APP_ID",
+  "platform": "web",
+  "backend": "cdp",
+  "display": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "locale": "en-US",
+  "timezone": "UTC",
+  "runtime_baseline": {
+    "engine": "chromium",
+    "version": "131.0"
+  },
+  "gesture_settle_ms": 120,
+  "dialog_policy": "auto_accept",
+  "target_entry": {
+    "orig": {
+      "url": "http://127.0.0.1:3000",
+      "cdp_port": 9222,
+      "reset_hook": "scripts/reset_orig.sh"
+    }
+  },
+  "task_overrides": {}
+}

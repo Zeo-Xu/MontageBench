@@ -1,0 +1,36 @@
+MontageBench Dataset License
+Non-Commercial Research and Evaluation Only — No AI Model Training
+
+Copyright (c) 2026 MontageBench Authors
+
+This license governs the MontageBench dataset artifacts ("Data"), including
+screen recordings, task briefs, canonical-ID replica views, held-out task
+inputs, frozen ground-truth answers, and associated benchmark metadata.
+Original software code in this repository is licensed separately under the
+MIT License (see CODE_LICENSE).
+
+1. Permitted Use
+   You are granted a non-exclusive, non-transferable, revocable license to
+   download and use the Data solely for non-commercial academic research and
+   for evaluating AI systems and coding agents on MontageBench.
+
+2. Prohibited Uses
+   You may NOT:
+   (a) Training Prohibition: Use the Data, in whole or in part, to train,
+       pre-train, fine-tune, distill, align, or generate synthetic training
+       corpora for any machine learning or AI model.
+   (b) Commercial Use: Use the Data for any commercial purpose, commercial
+       product development, paid benchmarking service, or commercial
+       redistribution.
+   (c) Unauthorized Redistribution: Re-host or redistribute the Data outside
+       authorized project distribution channels without preserving this
+       DATA_LICENSE and the accompanying NOTICE file.
+
+3. Third-Party Marks & Contact
+   All third-party product names and trademarks remain the property of their
+   respective owners. See NOTICE for contact information.
+
+4. Disclaimer of Warranty
+   THE DATA IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.

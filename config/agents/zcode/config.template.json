@@ -1,0 +1,31 @@
+{
+  "features": {
+    "mcp": false,
+    "subagent": true,
+    "memory": false,
+    "skill": false,
+    "compact": true,
+    "rewind": false
+  },
+  "memory": {
+    "use": false
+  },
+  "plugins": {
+    "enabled": false
+  },
+  "skills": {
+    "enabled": false
+  },
+  "hooks": {
+    "enabled": false
+  },
+  "modelStream": {
+    "idleTimeoutMs": 600000
+  },
+  "toolConcurrency": {
+    "maxConcurrency": 8
+  },
+  "subagents": {
+    "alwaysBackground": false
+  }
+}

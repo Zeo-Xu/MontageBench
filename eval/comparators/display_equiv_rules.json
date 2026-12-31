@@ -1,0 +1,1207 @@
+{
+  "schema": "montagebench-display-equiv/v2",
+  "coverage": "57 applications — closed, audited 112-rule field-scoped display-equivalence suite (zero false positives verified across all 57 applications)",
+  "red_lines": {
+    "convertcase": "ZERO case-folding or whitespace/punctuation relaxation (case & text transforms are core GT)",
+    "bejson_comments": "XML/HTML comment presence ('<!--') strictly preserved",
+    "minify_beautify": "Multiline HTML/JSON indent rules require '\\n' parity on BOTH sides (never equates minified vs formatted)",
+    "non_eq_ops": "Rules apply exclusively to explicitly declared fields (exact op=='eq' checks, plus typed raw-read projection for explicitly declared regex/not_null fields); ne/not_contains/is_null/len_eq/gate/not_executed_steps are NEVER altered"
+  },
+  "rules": [
+    {
+      "id": "R01_editor_gutter_strip",
+      "category": "C1",
+      "apps": [
+        "seqdiagram",
+        "html_cleaner",
+        "cssgradient",
+        "tablesgen"
+      ],
+      "path_regex": "^(source|css|output|outputVisible)$",
+      "kind": "strip_editor_line_numbers",
+      "rationale": "Strip CodeMirror/editor line-number gutter ('1\\n2\\n...' or '12345\\n') read inside editor innerText; remaining source lines must match GT verbatim."
+    },
+    {
+      "id": "R02_ratio_round_002",
+      "category": "C2",
+      "apps": [
+        "webaim_contrast"
+      ],
+      "path_regex": "^(ratio|miniRatio|linkBackRatio|linkTextRatio|textBackRatio)$",
+      "kind": "ratio_tol",
+      "tol": 0.021,
+      "rationale": "WCAG sRGB contrast ratio trailing-zero ('4.3:1' == '4.30:1') and ±0.02 rounding tolerance."
+    },
+    {
+      "id": "R02b_webaim_api_ratio_tol",
+      "category": "C2",
+      "apps": [
+        "webaim_contrast"
+      ],
+      "path_regex": "^api$",
+      "kind": "dict_ratio_tol",
+      "tol": 0.021,
+      "rationale": "WCAG API dict equivalence: all AA/AALarge/AAA/AAALarge pass/fail flags must match verbatim; only 'ratio' allows ±0.02 rounding."
+    },
+    {
+      "id": "R03a_currency_canon_001",
+      "category": "C2",
+      "apps": [
+        "amortization",
+        "goodbudget",
+        "qianji",
+        "moneycalendar",
+        "kittysplit",
+        "bitrix24",
+        "timecamp",
+        "freecodeformat",
+        "calculator_net",
+        "calcsoup"
+      ],
+      "path_regex": "^(monthlyPayment|totalPayments|totalInterest|biweeklyPayment|extraPayment|interestSaved|reverse/(net|mca|loc)|projectionRows/\\d+/\\d+|entry/\\d+|overview/stats/\\d+/\\d+|kanban/\\d+/total|out_total-pay|resultKV/.*|grids/\\d+/rows/\\d+/\\d+|view/groups/\\d+/items/\\d+/cost|compound(Amount|Deposits|Interest|Principal)|envelopes/.*|accounts/.*|asset.*)$",
+      "kind": "currency_canon_tol",
+      "tol": 0.011,
+      "rationale": "Currency format canonicalization (comma separators, '-$X' == '$-X', currency spacing, trailing .00) and ±0.01 floating-point rounding; requires same currency symbol."
+    },
+    {
+      "id": "R03b_decimal_and_percent_canon",
+      "category": "C2",
+      "apps": [
+        "calcsoup",
+        "calculator_net",
+        "omnicalculator",
+        "rapidtables",
+        "igradeplus",
+        "amortization",
+        "goodbudget",
+        "qianji",
+        "freecodeformat",
+        "webaim_contrast",
+        "bitrix24",
+        "brabio",
+        "milanote",
+        "pdfxchange",
+        "tournify"
+      ],
+      "path_regex": "^(bmiValue|clipboard|clipboardText|conversionValue|ltv|alpha|zoom|forceValue|exponentValue|fields/.*|fld_.*|in__.*|out_avg.*|result|resultHead|resultKV/.*|api/.*/ratio|grids/\\d+/\\d+/\\d+|rows/\\d+/prog|popup/rows/\\d+/t|slideText/\\d+|form/fields/\\d+/\\d+|forms/\\d+/\\d+|formFields/.*|cells/.*)$",
+      "kind": "pure_number_or_percent_tol",
+      "tol_abs": 0.0051,
+      "tol_rel": 0.0001,
+      "rationale": "Pure numeric/percentage canonicalization (thousand commas '1,615'=='1615', trailing decimal zeros '89.90'=='89.9', ±0.005 rounding) ONLY when both GT and observed are pure numbers or pure percentages with identical unit."
+    },
+    {
+      "id": "R03c_calcsoup_stat_prefix",
+      "category": "C1",
+      "apps": [
+        "calcsoup"
+      ],
+      "path_regex": "^r_.*$",
+      "kind": "stat_prefix_num_tol",
+      "tol_abs": 0.0051,
+      "tol_rel": 0.0001,
+      "rationale": "Strip statistical variable label prefix ('s = 0.91923882' == '0.91923882', 's2 = 0.845' == '0.845') before numeric equivalence."
+    },
+    {
+      "id": "R04_hex_case_insensitive",
+      "category": "C2",
+      "apps": [
+        "devglan",
+        "boxentriq",
+        "freecodeformat"
+      ],
+      "path_regex": "^(out__(encrypt|decrypt|hash|hmac|sign|nihilist).*|txt__page/\\d+|output)$",
+      "kind": "hex_casefold",
+      "rationale": "Cryptographic/cipher hexadecimal output case equivalence ('4dc6...' == '4DC6...', requires >=8 pure hex chars)."
+    },
+    {
+      "id": "R05_status_toast_semantic",
+      "category": "C4",
+      "apps": [
+        "devglan",
+        "calculator_net",
+        "codebeautify",
+        "freecodeformat",
+        "jsonformatter",
+        "bejson"
+      ],
+      "path_regex": "^((status|err)__.*|errorStr|errors|notification)$",
+      "kind": "toast_token_match",
+      "min_jaccard": 0.7,
+      "rationale": "Non-empty status/error banner wording equivalence ('Output cleared.' == 'Cleared output.'); restricted strictly to status/error banner fields."
+    },
+    {
+      "id": "R06a_kittysplit_tooltip_q",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^form/fields$",
+      "kind": "list_strip_tooltip_q",
+      "rationale": "Strip decorative '?' help-tooltip glyph appended to form label ('Home currency ?' -> 'Home currency')."
+    },
+    {
+      "id": "R06b_kittysplit_count_space",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^(overview/count|form/summary)$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Adjacent <span> concatenation without space ('3expenses' == '3 expenses', '€ 16.00' == '€16.00')."
+    },
+    {
+      "id": "R06c_kittysplit_currency_space",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^(overview/stats/\\d+/\\d+|entry/\\d+)$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Space between currency symbol and amount ('€ 330.00' == '€330.00')."
+    },
+    {
+      "id": "R06d_kittysplit_row_span_concat",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^entries/rows$",
+      "kind": "list_ws_collapse_exact",
+      "rationale": "Adjacent <span> text concatenation inside expense rows ('01/09/2027Your share:' == '01/09/2027 Your share:'), requiring identical character sequence."
+    },
+    {
+      "id": "R06e_kittysplit_overview_settle_order",
+      "category": "C2",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^overview/settle$",
+      "kind": "list_order_ws_insensitive",
+      "rationale": "Unordered settlement transfer list ('Dana gives €47.20 to Alex', ...) with currency-space normalization."
+    },
+    {
+      "id": "R06f_kittysplit_overview_stats_2d_ws",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^overview/stats$",
+      "kind": "nested_list_ws_collapse_exact",
+      "rationale": "2D overview stats list currency spacing ('€ 458.00' == '€458.00') preserving exact row order."
+    },
+    {
+      "id": "R06g_kittysplit_viewer_hi_prefix",
+      "category": "C1",
+      "apps": [
+        "kittysplit"
+      ],
+      "path_regex": "^kitty/viewer$",
+      "kind": "strip_greeting_hi",
+      "rationale": "Strip decorative 'Hi ' greeting prefix on active viewer badge ('Hi Casey' == 'Casey')."
+    },
+    {
+      "id": "R07_form_label_star_and_trim",
+      "category": "C1",
+      "apps": [
+        "123formbuilder"
+      ],
+      "path_regex": "^(canvas/\\d+/label|forms/\\d+/name)$",
+      "kind": "strip_trailing_star_and_ws",
+      "rationale": "Strip required-field trailing '*' ('Full name*' -> 'Full name') and edge whitespace on form names."
+    },
+    {
+      "id": "R08a_html_entity_unescape",
+      "category": "C2",
+      "apps": [
+        "mdtotext",
+        "bejson"
+      ],
+      "path_regex": "^(outputHtml|fileVisibleText)$",
+      "kind": "html_entity_and_multiline_indent",
+      "rationale": "Unescape equivalent HTML character entities (&#39; == ') and normalize multiline HTML indentation (preserving all tags and comment parity; excludes html_cleaner)."
+    },
+    {
+      "id": "R08e_html_cleaner_numeric_charref",
+      "category": "C2",
+      "apps": [
+        "html_cleaner"
+      ],
+      "path_regex": "^(source|clipboard)$",
+      "kind": "numeric_charref_only",
+      "rationale": "decode ONLY numeric character references (&#NNN; / &#xHHH;), strictly preserving named entities (&amp;, &uuml;, &mdash;) tested by html_cleaner's Encode Special Characters feature."
+    },
+    {
+      "id": "R08b_bejson_intertag_ws_preserve_comments",
+      "category": "C2",
+      "apps": [
+        "bejson",
+        "convertcsv"
+      ],
+      "path_regex": "^(xmlVisibleLines|xmlOutputVisibleLines|resultVisibleLines|leafOutput|resultTextFull)$",
+      "kind": "intertag_ws_only",
+      "rationale": "Normalize inter-tag whitespace ('>\\s+<' -> '><') and equivalent JSON objects ONLY while strictly preserving XML/HTML comment parity."
+    },
+    {
+      "id": "R08f_json_equiv_preserve_multiline",
+      "category": "C2",
+      "apps": [
+        "bejson",
+        "freecodeformat",
+        "jsonformatter"
+      ],
+      "path_regex": "^(formatText|mergeOutput|mergeInputA|mergeInputB|leafInput|inplaceText|inputText|output|text|clipboard)$",
+      "kind": "json_equiv_preserve_multiline",
+      "rationale": "Structural JSON equivalence (2-space vs 4-space indent, \\uXXXX vs UTF-8 escaping) ONLY when both sides parse as valid JSON AND preserve multiline/minified parity."
+    },
+    {
+      "id": "R08c_multiline_html_indent_only",
+      "category": "C2",
+      "apps": [
+        "jsonformatter",
+        "codebeautify",
+        "freecodeformat"
+      ],
+      "path_regex": "^(output|clipboard|downloadHead|out_result-editor|out_resultOutput)$",
+      "kind": "multiline_html_indent_only",
+      "rationale": "Normalize HTML indentation width ONLY when both GT and observed are multi-line HTML containing '<' and '\\n' with identical comment presence (never relaxes minify tasks)."
+    },
+    {
+      "id": "R08d_convertcsv_num_trailing_zero",
+      "category": "C2",
+      "apps": [
+        "convertcsv"
+      ],
+      "path_regex": "^(resultText|resultTextFull)$",
+      "kind": "json_or_trailing_zero_equiv",
+      "rationale": "equivalent JSON serialization or trailing '.00' numeric formatting in CSV conversion outputs."
+    },
+    {
+      "id": "R09_table_line_indent_trim",
+      "category": "C1",
+      "apps": [
+        "tableconvert",
+        "tablesgen",
+        "bejson"
+      ],
+      "path_regex": "^(outputLines/\\d+|xmlOutputVisibleLines)$",
+      "kind": "edge_ws_trim",
+      "rationale": "Strip leading/trailing indentation spaces on single LaTeX/SQL/HTML/XML output lines."
+    },
+    {
+      "id": "R09b_tableconvert_indent_tab_fold",
+      "category": "C1",
+      "apps": [
+        "tableconvert"
+      ],
+      "path_regex": "^(outputLines/\\d+|output|clipboard)$",
+      "kind": "table_indent_ws_fold",
+      "rationale": "Normalize CRLF and tab vs multi-space column/indent spacing in generated SQL/LaTeX table output."
+    },
+    {
+      "id": "R09c_tablesgen_crlf_exact",
+      "category": "C1",
+      "apps": [
+        "tablesgen"
+      ],
+      "path_regex": "^clipboardText$",
+      "kind": "crlf_exact",
+      "rationale": "Normalize Windows CRLF ('\\r\\n') vs LF ('\\n') in clipboard text only."
+    },
+    {
+      "id": "R10a_seqdiagram_storage_brackets",
+      "category": "C1",
+      "apps": [
+        "seqdiagram"
+      ],
+      "path_regex": "^storageStatus$",
+      "kind": "strip_brackets",
+      "rationale": "Strip decorative brackets around badge label ('[Web Storage]' -> 'Web Storage')."
+    },
+    {
+      "id": "R10b_seqdiagram_stored_order",
+      "category": "C2",
+      "apps": [
+        "seqdiagram"
+      ],
+      "path_regex": "^storedDiagrams$",
+      "kind": "list_order_insensitive",
+      "rationale": "Order-insensitive comparison of stored diagram list dicts ({name, selected})."
+    },
+    {
+      "id": "R10c_seqdiagram_dialog_edge_ws",
+      "category": "C1",
+      "apps": [
+        "seqdiagram"
+      ],
+      "path_regex": "^dialogFields$",
+      "kind": "dict_edge_ws_trim",
+      "rationale": "Strip leading/trailing whitespace on dialog input strings while requiring identical dict keys and non-string values."
+    },
+    {
+      "id": "R11_amortization_ym_payments",
+      "category": "C2",
+      "apps": [
+        "amortization"
+      ],
+      "path_regex": "^(extraSavings|timeSaved)$",
+      "kind": "years_months_to_payments",
+      "rationale": "Mathematical equivalence between 'Xy Ym sooner' and '(12*X+Y) payments sooner' (e.g. '3y 2m' == '38 payments')."
+    },
+    {
+      "id": "R11b_amortization_timesaved_ws",
+      "category": "C1",
+      "apps": [
+        "amortization"
+      ],
+      "path_regex": "^timeSaved$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Spacing between number and unit in timeSaved ('1 mo Sooner' == '1mo Sooner')."
+    },
+    {
+      "id": "R12_diffchecker_count_unit",
+      "category": "C2",
+      "apps": [
+        "diffchecker"
+      ],
+      "path_regex": "^(additions|removals|addedChunks|removedChunks)$",
+      "kind": "leading_int_unit",
+      "rationale": "Extract leading integer when GT is N and observed includes unit text ('4 removals' == 4, '3additions' == '3')."
+    },
+    {
+      "id": "R13_epochconverter_colon_space",
+      "category": "C1",
+      "apps": [
+        "epochconverter"
+      ],
+      "path_regex": "^out_(convOutput|result1|results2t|resulthex|jdResult|jdnResult|mjdResult|hf-result|resultgw|dayoffresult|ldaph-result)$",
+      "kind": "colon_space_fold",
+      "rationale": "normalize ' : ' / ': ' / ':' spacing and optional trailing ':' on header lines while requiring exact dates, times, and timestamps."
+    },
+    {
+      "id": "R14_brabio_bullet_glyph",
+      "category": "C1",
+      "apps": [
+        "brabio"
+      ],
+      "path_regex": "^grids/0/\\d+/2$",
+      "kind": "char_map",
+      "mapping": {
+        "🔵": "○"
+      },
+      "rationale": "status circle glyph equivalence ('🔵' == '○')."
+    },
+    {
+      "id": "R15_webaim_hex_hash_prefix",
+      "category": "C1",
+      "apps": [
+        "webaim_contrast"
+      ],
+      "path_regex": "^(fgHex|bgHex)$",
+      "kind": "hex_hash_optional",
+      "rationale": "optional leading '#' and case equivalence on 3/6-digit hex color fields."
+    },
+    {
+      "id": "R16_codecogs_equation_ws",
+      "category": "C1",
+      "apps": [
+        "codecogs"
+      ],
+      "path_regex": "^(equation|equationText|predictor/items|latex|picture/latex|exportPanel/code)$",
+      "kind": "nfkc_nows_invisible_strip",
+      "rationale": "strip zero-width invisible characters and normalize operator/delimiter spacing ('p = mv' == 'p=mv', '\\[ x \\]' == '\\[x\\]') in LaTeX equation text."
+    },
+    {
+      "id": "R17_date_mdy_iso_equiv",
+      "category": "C2",
+      "apps": [
+        "kittysplit",
+        "goodbudget",
+        "moneycalendar",
+        "timecamp",
+        "bitrix24",
+        "tournify",
+        "checkvist",
+        "teamup"
+      ],
+      "path_regex": "^(form/fields/\\d+/1|.*date.*|.*due.*)$",
+      "kind": "date_mdy_iso_equiv",
+      "rationale": "calendar date equivalence between 'MM/DD/YYYY' and 'YYYY-MM-DD' (only when both parse as exact calendar dates)."
+    },
+    {
+      "id": "R18_tournify_leading_bullet",
+      "category": "C1",
+      "apps": [
+        "tournify"
+      ],
+      "path_regex": "^progress/\\d+$",
+      "kind": "strip_leading_bullet",
+      "rationale": "Strip decorative leading status bullet ('● Group phase 1/6' -> 'Group phase 1/6')."
+    },
+    {
+      "id": "R19_postman_ws_json_spacing",
+      "category": "C2",
+      "apps": [
+        "postman"
+      ],
+      "path_regex": "^wsMessages$",
+      "kind": "list_json_elem_equiv",
+      "rationale": "Normalize JSON element spacing inside WebSocket message log ('{\"hello\":\"/echo\"}' == '{\"hello\": \"/echo\"}'), keeping exact message order and non-JSON lines verbatim."
+    },
+    {
+      "id": "R20_checkbox_bool_bracket_equiv",
+      "category": "C2",
+      "apps": [
+        "timecamp",
+        "brabio",
+        "bitrix24",
+        "clickup",
+        "goodbudget"
+      ],
+      "path_regex": "^(forms/\\d+/\\d+|dialog/fields/\\d+/\\d+)$",
+      "kind": "bool_bracket_equiv",
+      "rationale": "Checkbox boolean representation equivalence ('[x]' == True, '[ ]' == False)."
+    },
+    {
+      "id": "R21_dynalist_timecamp_ws_fold",
+      "category": "C1",
+      "apps": [
+        "dynalist",
+        "timecamp"
+      ],
+      "path_regex": "^(tree/\\d+/t|texts/\\d+)$",
+      "kind": "ws_space_fold",
+      "rationale": "Normalize single newline vs single space between inline text and date/sentence tag ('User testing\\nTue, April 20th 2027' == 'User testing Tue, April 20th 2027')."
+    },
+    {
+      "id": "R22_rapidtables_dcode_diffnote_ws",
+      "category": "C1",
+      "apps": [
+        "rapidtables",
+        "dcode",
+        "jsonformatter"
+      ],
+      "path_regex": "^(out__txt|out__results(/\\d+)?|diffNote)$",
+      "kind": "ws_collapse_or_list",
+      "rationale": "Normalize adjacent <span>/expression whitespace ('2×6+4\\n= 16' == '2×6+4 = 16', '1 , 2 , 3' == '1,2,3', 'Prev\\n1 of 1\\nNext' == 'Prev1 of 1Next')."
+    },
+    {
+      "id": "R23_asana_account_placeholder",
+      "category": "C1",
+      "apps": [
+        "asana"
+      ],
+      "path_regex": "^currentAssignee$",
+      "kind": "account_placeholder_nonempty",
+      "rationale": "GT anonymized '<ACCOUNT>' placeholder matches any non-empty logged-in account name ('Test User016')."
+    },
+    {
+      "id": "R24_evernote_tags_unordered",
+      "category": "C2",
+      "apps": [
+        "evernote"
+      ],
+      "path_regex": "^note/tags$",
+      "kind": "list_order_insensitive",
+      "rationale": "Note tag list is an unordered set (['reading', 'agenda'] == ['agenda', 'reading'])."
+    },
+    {
+      "id": "R25_codebeautify_localhost_page",
+      "category": "C1",
+      "apps": [
+        "codebeautify"
+      ],
+      "path_regex": "^page$",
+      "kind": "strip_local_host_prefix",
+      "rationale": "Strip Edge scheme-less '127.0.0.1:PORT/' prefix from address-bar page read ('127.0.0.1:5173/hex-to-rgba-converter' == 'hex-to-rgba-converter')."
+    },
+    {
+      "id": "R26_dcode_ellipsis_and_b64pad",
+      "category": "C1_format_ellipsis_padding",
+      "apps": [
+        "dcode"
+      ],
+      "path_regex": "^out__results(/\\d+)?$",
+      "kind": "dcode_ellipsis_or_b64pad",
+      "rationale": "Equivalence between middle-ellipsis truncated Base64/result strings or omitted RFC 4648 '=' padding and full canonical Base64 strings."
+    },
+    {
+      "id": "R27_calculator_net_save_btn_and_month",
+      "category": "C2_ui_chrome_and_month_fmt",
+      "apps": [
+        "calculator_net"
+      ],
+      "path_regex": "^(resultHead|resultStr)$",
+      "kind": "calcnet_save_and_month_norm",
+      "rationale": "Ignore decorative adjacent 'save'/disk button text in result containers, full vs. abbreviated month names (e.g., 'Apr' vs. 'April'), and minor comma spacing when all numbers and main text match verbatim."
+    },
+    {
+      "id": "R28_bitrix24_checklist_glyph",
+      "category": "C2_decorative_icon",
+      "apps": [
+        "bitrix24"
+      ],
+      "path_regex": "^grids/\\d+/rows/\\d+/\\d+$",
+      "kind": "strip_check_glyphs",
+      "rationale": "Strip decorative checkbox glyphs (☑/☐) inside checklist rows when the remaining label text and completion count match verbatim."
+    },
+    {
+      "id": "R29_jsonformatter_xml_indent_and_amp",
+      "category": "C1_xml_indent_and_escape",
+      "apps": [
+        "jsonformatter"
+      ],
+      "path_regex": "^output$",
+      "kind": "xml_indent_or_backslash_amp",
+      "rationale": "XML indentation equivalence (2-space vs. 4-space) when all tags, attributes, and text match byte-for-byte, or plain-text '\\&' vs. '&' escaping."
+    },
+    {
+      "id": "R30_qianji_summary_card_label_prefix",
+      "category": "C2_card_label_prefix",
+      "apps": [
+        "qianji"
+      ],
+      "path_regex": "^(bill_expense|bill_income|bill_balance)$",
+      "kind": "qianji_card_label_prefix",
+      "rationale": "Strip matching card-title prefixes ('Expense', 'Income', 'Balance') included in summary card accessible names when the numeric amount matches verbatim."
+    },
+    {
+      "id": "R31_diffchecker_row_gutter_marker",
+      "category": "C2_diff_gutter_marker",
+      "apps": [
+        "diffchecker"
+      ],
+      "path_regex": "^(leftRows|rightRows)$",
+      "kind": "diffchecker_row_marker_strip",
+      "rationale": "Strip a single leading gutter diff marker ('+ ', '- ', '  ') per diff row when line count and all line bodies match verbatim."
+    },
+    {
+      "id": "R32_cssgradient_css_hex_case",
+      "category": "C2_css_hex_case",
+      "apps": [
+        "cssgradient"
+      ],
+      "path_regex": "^(css|hex|stops/\\d+/hex)$",
+      "kind": "css_hex_case_only",
+      "rationale": "Case-insensitive equivalence for hexadecimal color literals in CSS output (e.g., '#225F6F' == '#225f6f') while requiring byte-exact parity on all other CSS tokens and whitespace."
+    },
+    {
+      "id": "R33_checkvist_localhost_page",
+      "category": "C1_localhost_url_proj",
+      "apps": [
+        "checkvist"
+      ],
+      "path_regex": "^page$",
+      "kind": "checkvist_localhost_page",
+      "rationale": "Normalize local rebuild URLs (127.0.0.1:PORT/checklists*) to canonical route paths before strict equality comparison."
+    },
+    {
+      "id": "R34a_evernote_raw_page_proj",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "evernote"
+      ],
+      "path_regex": "^page$",
+      "kind": "evernote_raw_page_proj",
+      "rationale": "Project raw page state dicts {url, tags, settings, editor} through the canonical field projection before exact string comparison."
+    },
+    {
+      "id": "R34b_evernote_raw_dtitle_proj",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "evernote"
+      ],
+      "path_regex": "^drawer/title$",
+      "kind": "evernote_raw_dtitle_proj",
+      "rationale": "Project raw header-title dicts {text, count} through the canonical field projection before exact string comparison."
+    },
+    {
+      "id": "R34c_evernote_raw_block_proj",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "evernote"
+      ],
+      "path_regex": "^note/blocks(/\\d+)?$",
+      "kind": "evernote_raw_block_proj",
+      "rationale": "Project raw content-block dicts {kind, text, ordered, level, cells, tag} through the canonical block projection before exact comparison."
+    },
+    {
+      "id": "R35_codebeautify_raw_viewtarget_proj",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "codebeautify"
+      ],
+      "path_regex": "^viewTarget$",
+      "kind": "codebeautify_raw_viewtarget_proj",
+      "rationale": "Project raw view-target dicts {address, text} through the canonical field projection before exact comparison."
+    },
+    {
+      "id": "R36a_qianji_web_bill_row_fields",
+      "category": "C1_web_dom_row_proj",
+      "apps": [
+        "qianji"
+      ],
+      "path_regex": "^bill_days/\\d+/items/\\d+/(category|asset|amount|note|kind)$",
+      "kind": "qianji_web_row_field",
+      "rationale": "Normalize bill-row renderings across desktop UIA comma-separated strings and web DOM text rows into canonical fields before strict field-by-field comparison."
+    },
+    {
+      "id": "R36b_qianji_web_detail_label_prefix",
+      "category": "C1_web_dom_label_prefix",
+      "apps": [
+        "qianji"
+      ],
+      "path_regex": "^bill_detail/(category|account|asset|note|book|time|type|kind)$",
+      "kind": "qianji_detail_label_prefix",
+      "rationale": "Strip exact field-label prefixes (e.g., 'Category ', 'Expense Account ') included in detail-box readings when the field value matches verbatim."
+    },
+    {
+      "id": "R36c_qianji_asset_summary_label_prefix",
+      "category": "C1_web_dom_label_prefix",
+      "apps": [
+        "qianji"
+      ],
+      "path_regex": "^(assets_net|assets_total|assets_debt|asset_rows/\\d+/balance|asset_groups/\\d+/total)$",
+      "kind": "qianji_asset_label_prefix",
+      "rationale": "Strip exact summary-card title prefixes (e.g., 'Total assets ') when the numeric amount matches verbatim."
+    },
+    {
+      "id": "R37_tableconvert_downloads_crlf_size",
+      "category": "C1_crlf_download_size",
+      "apps": [
+        "tableconvert"
+      ],
+      "path_regex": "^downloads$",
+      "kind": "downloads_crlf_size_equiv",
+      "rationale": "Equivalence for downloaded file objects {name, size, text} differing only in CRLF vs. LF line endings when filename matches and byte-size delta equals the '\\r' count difference."
+    },
+    {
+      "id": "R38_tablesgen_clipboard_crlf_trailws",
+      "category": "C1_crlf_trailws",
+      "apps": [
+        "tablesgen"
+      ],
+      "path_regex": "^clipboardText$",
+      "kind": "crlf_and_line_rtrim",
+      "rationale": "Normalize CRLF line endings and trailing per-line spaces in clipboard table exports when line count and line contents match verbatim."
+    },
+    {
+      "id": "R39_calcsoup_r_precision_and_pi",
+      "category": "C2_numeric_precision_and_pi",
+      "apps": [
+        "calcsoup"
+      ],
+      "path_regex": "^r_.*$",
+      "kind": "calcsoup_r_num_or_pi",
+      "tol_abs": 0.0051,
+      "tol_rel": 0.0001,
+      "rationale": "Exact rounding equivalence for higher-precision numeric outputs in r_* fields (e.g., 414.5309649 == 414.531) or optional spacing before 'π' ('16π' == '16 π')."
+    },
+    {
+      "id": "R40_pdfxchange_page_badge",
+      "category": "C1_page_badge_fmt",
+      "apps": [
+        "pdfxchange"
+      ],
+      "path_regex": "^(comments|pageNum)$",
+      "kind": "pdfxchange_page_badge",
+      "rationale": "Equivalence between '2/6' and '2' page indicators and comment group headers with trailing count badges ('Page 1 1' == 'Page 1') when body text matches verbatim."
+    },
+    {
+      "id": "R41_myinfo_theme_hex_luminance",
+      "category": "C1_theme_luminance",
+      "apps": [
+        "myinfo"
+      ],
+      "path_regex": "^theme$",
+      "kind": "theme_hex_luminance",
+      "rationale": "Map dark background hex colors (relative luminance < 0.25) to 'dark' and light hex colors (> 0.75) to 'light' for theme fields."
+    },
+    {
+      "id": "R42_toggl2_dialog_radio_glyph",
+      "category": "C1_radio_glyph",
+      "apps": [
+        "toggl2"
+      ],
+      "path_regex": "^dialog/\\d+/text$",
+      "kind": "strip_radio_glyph_lines",
+      "rationale": "Strip standalone decorative radio-button glyph lines (◉/○/●) inside dialog text when all remaining text lines match verbatim."
+    },
+    {
+      "id": "R43_acetext_single_leading_nl",
+      "category": "C1_editor_leading_nl",
+      "apps": [
+        "acetext"
+      ],
+      "path_regex": "^text$",
+      "kind": "single_leading_nl_only",
+      "rationale": "Ignore a single leading newline in editor innerText when the entire remaining text matches byte-for-byte (never relaxes casing, encoding, or content)."
+    },
+    {
+      "id": "R44_postman_monaco_echo_snippet",
+      "category": "C1_editor_gutter",
+      "apps": [
+        "postman"
+      ],
+      "path_regex": "^(echo/.*|snippet)$",
+      "kind": "postman_monaco_gutter",
+      "rationale": "Strip contiguous 1..N editor gutter line-number prefixes and non-breaking spaces (\\xa0) prepended to JSON/code snippets before strict JSON or verbatim comparison."
+    },
+    {
+      "id": "R45_seqdiagram_unicode_minus",
+      "category": "C1_typography_minus",
+      "apps": [
+        "seqdiagram"
+      ],
+      "path_regex": "^source$",
+      "kind": "unicode_minus_eq",
+      "rationale": "Equivalence between Unicode minus U+2212 ('−') and ASCII hyphen-minus ('-') in diagram source snippets when all other characters match byte-for-byte."
+    },
+    {
+      "id": "R46_pure_num_precision_sci",
+      "category": "C2_numeric_precision_sci",
+      "apps": [
+        "calcsoup",
+        "goodbudget",
+        "rapidtables",
+        "calculator_net",
+        "omnicalculator",
+        "amortization",
+        "freecodeformat",
+        "igradeplus"
+      ],
+      "path_regex": "^(sciDisplay|percentageValue|percentChangeValue|conversionValue|squareFeet|squareYards|squareAcres|squareCost|simpleAmount|simpleInterest|discountValue|trig_.*|time_.*|densityCount_.*|bmiValue|ltv|forceValue|exponentValue|r_.*|out__.*|in__.*|result|resultHead|resultKV/.*|fields/.*|fld_.*|envelopes/.*|accounts/.*|txns/rows/\\d+/amount|grids/\\d+/\\d+/\\d+|monthlyPayment|totalPayments|totalInterest)$",
+      "kind": "pure_num_precision_sci",
+      "rationale": "Exact Decimal value equivalence across scientific notation ('4.0E-5' == '0.00004'), thousand separators, trailing zeros, and higher-to-lower precision rounding with identical units/currency symbols."
+    },
+    {
+      "id": "R47_igradeplus_grid_ws",
+      "category": "C1_fullwidth_space",
+      "apps": [
+        "igradeplus"
+      ],
+      "path_regex": "^grids/\\d+/\\d+/\\d+$",
+      "kind": "ws_space_fold_unicode",
+      "rationale": "Equivalence between full-width space U+3000 and standard ASCII space in grade cells when score and letter grade match verbatim."
+    },
+    {
+      "id": "R48_codebeautify_favOn",
+      "category": "C1_bool_button_text",
+      "apps": [
+        "codebeautify"
+      ],
+      "path_regex": "^favOn$",
+      "kind": "codebeautify_favon_added",
+      "rationale": "Equivalence between favorite-button text 'Added' and boolean True for active favorite state."
+    },
+    {
+      "id": "R49_workflowy_completed_hue",
+      "category": "C1_color_hue_proj",
+      "apps": [
+        "workflowy"
+      ],
+      "path_regex": "^completed$",
+      "kind": "workflowy_completed_hue",
+      "rationale": "Classify completed-toggle state from raw {visible, color} using HSV hue/saturation bands (neutral gray = off, cyan-blue = on), rejecting inverted states."
+    },
+    {
+      "id": "R50_goodbudget_status_hue",
+      "category": "C1_color_hue_proj",
+      "apps": [
+        "goodbudget"
+      ],
+      "path_regex": "^txns/rows/\\d+/status$",
+      "kind": "goodbudget_status_hue",
+      "rationale": "Classify transaction cleared status from raw check_color using HSV bands (green = cleared, gray/empty = uncleared)."
+    },
+    {
+      "id": "R51_checkvist_pri_hue",
+      "category": "C1_color_hue_proj",
+      "apps": [
+        "checkvist"
+      ],
+      "path_regex": "^tree/\\d+/pri$",
+      "kind": "checkvist_pri_hue",
+      "rationale": "Classify task priority from raw {priColor, priFill, priMarker, checked} using strict HSV hue bands for priorities 0–4, rejecting mismatched colors."
+    },
+    {
+      "id": "R52_dcode_caesar_arrow_glyph",
+      "category": "C1_arrow_glyph",
+      "apps": [
+        "dcode"
+      ],
+      "path_regex": "^out__results(/\\d+)?$",
+      "kind": "dcode_arrow_glyph",
+      "rationale": "Equivalence between supplemental arrow glyphs (🠜/🠞) and standard arrows (←/→) in Caesar shift outputs when plaintext and shift values match verbatim."
+    },
+    {
+      "id": "R53_seatable_row_height_band",
+      "category": "C1_row_height_band",
+      "apps": [
+        "seatable"
+      ],
+      "path_regex": "^rowHeight$",
+      "kind": "seatable_row_height_band",
+      "rationale": "Classify row-height preset using disjoint pixel bands: default [24,44], double [48,70], triple [74,102], quadruple [106,150]; mismatched bands fail."
+    },
+    {
+      "id": "R54_epochconverter_result3_span_ws",
+      "category": "C1_span_concat_ws",
+      "apps": [
+        "epochconverter"
+      ],
+      "path_regex": "^out_result3$",
+      "kind": "epoch_result3_span_ws",
+      "rationale": "Ignore missing spaces at adjacent <span> boundaries around 'Interpreted as' and '·' in out_result3 when all date, time, and timezone text matches byte-for-byte."
+    },
+    {
+      "id": "R55_calculator_net_inline_usd_fmt",
+      "category": "C2_inline_currency_fmt",
+      "apps": [
+        "calculator_net"
+      ],
+      "path_regex": "^(result|resultHead|resultStr)$",
+      "kind": "calcnet_inline_usd_exact",
+      "rationale": "Normalize inline USD formatting (thousand commas, trailing zeros, optional decorative save icon) when dollar amounts are numerically exact and all surrounding text matches byte-for-byte."
+    },
+    {
+      "id": "R56_calcsoup_story_verdict_case",
+      "category": "C1_verdict_case",
+      "apps": [
+        "calcsoup"
+      ],
+      "path_regex": "^storyVerdict$",
+      "kind": "story_verdict_case",
+      "rationale": "Case-insensitive and optional trailing-exclamation equivalence restricted to binary 'Correct'/'Incorrect' verdicts in storyVerdict."
+    },
+    {
+      "id": "R57_asana_current_projects_subtitle",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "asana"
+      ],
+      "path_regex": "^currentProjects$",
+      "kind": "asana_current_projects_subtitle",
+      "rationale": "Strip trailing standard subtitle line '\\nNo custom fields in this project' from project rows before applying the canonical project/section projection."
+    },
+    {
+      "id": "R58_qianji_asset_row_balance_raw",
+      "category": "C1_web_dom_row_proj",
+      "apps": [
+        "qianji"
+      ],
+      "path_regex": "^(asset_rows/\\d+/balance|asset_groups/\\d+/total)$",
+      "kind": "qianji_asset_row_raw",
+      "rationale": "Extract the trailing signed amount from combined asset/group row text nodes and compare strictly by exact Decimal equality."
+    },
+    {
+      "id": "R59_obsidian_headings_font_ratio",
+      "category": "C1_heading_ratio_band",
+      "apps": [
+        "obsidian"
+      ],
+      "path_regex": "^headings(/\\d+)?$",
+      "kind": "obsidian_headings_font_ratio",
+      "rationale": "Verify heading level hierarchy via absolute and relative font-size ratios (covering standard Markdown and browser heading scales) together with verbatim heading text."
+    },
+    {
+      "id": "R60_anydo_ind_pipe_split",
+      "category": "C1_badge_join_sep",
+      "apps": [
+        "anydo"
+      ],
+      "path_regex": "^groups/\\d+/rows/\\d+/ind$",
+      "kind": "anydo_ind_pipe_split",
+      "rationale": "Split pipe-concatenated metadata badge strings ('Personal | 0/3' == ['Personal', '0/3']) and verify verbatim item equality."
+    },
+    {
+      "id": "R61_epochconverter_results_header_case",
+      "category": "C1_table_header_case",
+      "apps": [
+        "epochconverter"
+      ],
+      "path_regex": "^out_results$",
+      "kind": "epoch_results_header_case",
+      "rationale": "Case equivalence for '(Local time)' vs. '(local time)' in batch result headers when all timestamps and converted dates match byte-for-byte."
+    },
+    {
+      "id": "R62_teamup_subcal_shown_color",
+      "category": "C1_color_hue_proj",
+      "apps": [
+        "teamup"
+      ],
+      "path_regex": "^subcals/\\d+/shown$",
+      "kind": "teamup_subcal_shown_color",
+      "rationale": "Classify sub-calendar visibility from raw RGB color via nearest Euclidean color distance to shown/hidden prototypes (requiring ratio >= 2.5 and distance <= 45)."
+    },
+    {
+      "id": "R63_calculator_net_dice_head",
+      "category": "C1_gtkey_proj_replay",
+      "apps": [
+        "calculator_net"
+      ],
+      "path_regex": "^resultHead$",
+      "kind": "calcnet_dice_head_raw",
+      "rationale": "Project numeric or 'Dice N' accessible names on dice images into canonical 'Dice: N1, N2, ...' format before strict regex comparison."
+    },
+    {
+      "id": "R64_html_cleaner_js_leading_nl",
+      "category": "C1_editor_leading_nl",
+      "apps": [
+        "html_cleaner"
+      ],
+      "path_regex": "^(clipboard|source)$",
+      "kind": "non_html_leading_nl_rtrim",
+      "rationale": "Ignore a single leading newline and trailing line spaces in non-HTML (pure JS/CSS without '<') formatted output when line count, indentation, and content match byte-for-byte."
+    },
+    {
+      "id": "R65_calcsoup_date_mdy_iso_zero",
+      "category": "C2_date_fmt",
+      "apps": [
+        "calcsoup"
+      ],
+      "path_regex": "^dateAnswer$",
+      "kind": "calcsoup_date_equiv",
+      "rationale": "Exact calendar-date (Y, M, D) equivalence across M/D/YYYY, MM/DD/YYYY, YYYY-MM-DD, and YYYY/M/D formats without swapping month and day."
+    },
+    {
+      "id": "R66_dcode_precision_select_case",
+      "category": "C1_select_css_case",
+      "apps": [
+        "dcode"
+      ],
+      "path_regex": "^(in__differences_text\\.precision|in__number_to_word\\.output|in__cipher_polybius\\.order|in__reverse_writing\\.action|in__decipher_circular_bit_shift\\.mode)$",
+      "kind": "select_option_casefold",
+      "rationale": "Case-insensitive and optional trailing-colon equivalence for five enumerated input select/radio controls (CSS text-transform: uppercase); never applied to output fields."
+    },
+    {
+      "id": "R67_dynalist_bookmark_chrome_glyphs",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "dynalist"
+      ],
+      "path_regex": "^bookmarks/\\d+$",
+      "kind": "dynalist_bookmark_glyphs",
+      "rationale": "Strip decorative leading/trailing Unicode bookmark icons (🔖/♧/☆/⇤/⤒/↤) when bookmark titles and counts match byte-for-byte."
+    },
+    {
+      "id": "R68_timecamp_dialog_ws",
+      "category": "C1_span_concat_ws",
+      "apps": [
+        "timecamp"
+      ],
+      "path_regex": "^dialog/text$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Collapse whitespace across adjacent <p>/<span> boundaries in settings dialogs when all visible characters and casing match byte-for-byte."
+    },
+    {
+      "id": "R69_jsonformatter_preview_blankline",
+      "category": "C1_paragraph_margin",
+      "apps": [
+        "jsonformatter"
+      ],
+      "path_regex": "^preview$",
+      "kind": "nonempty_lines_exact",
+      "rationale": "Ignore single vs. double blank-line spacing between rendered <p> paragraphs in HTML preview when all non-empty lines match byte-for-byte."
+    },
+    {
+      "id": "R70_moneycalendar_calday_icon_ws",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "moneycalendar"
+      ],
+      "path_regex": "^cal_days/\\d+$",
+      "kind": "moneycalendar_calday_icon_ws",
+      "rationale": "Strip leading decorative Unicode status glyphs (✓/⊙/◷) and normalize whitespace before '$' in calendar day cells when date, balance, and item counts match verbatim."
+    },
+    {
+      "id": "R71_html_cleaner_element_path_case",
+      "category": "C1_dom_tag_case",
+      "apps": [
+        "html_cleaner"
+      ],
+      "path_regex": "^elementPath$",
+      "kind": "html_tag_path_case",
+      "rationale": "Case-insensitive tag-name equivalence restricted to the DOM breadcrumb field elementPath ('TABLE » TD' == 'table » td') requiring identical '»'-delimited tag sequences."
+    },
+    {
+      "id": "R72_pdfxchange_window_title_chrome",
+      "category": "C1_titlebar_chrome",
+      "apps": [
+        "pdfxchange"
+      ],
+      "path_regex": "^windowTitle$",
+      "kind": "pdfxchange_window_title_chrome",
+      "rationale": "Match the exact expected window title (preserving filename, dirty marker '*', and '- PDF-XChange Editor' suffix) at word boundaries inside custom title-bar containers."
+    },
+    {
+      "id": "R73_moneycalendar_settings_rows_icons",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "moneycalendar"
+      ],
+      "path_regex": "^dialog_rows$",
+      "kind": "moneycalendar_dialog_rows_icons",
+      "rationale": "Strip decorative menu glyphs and trailing '|  🔒' lock badges from settings-menu dialog rows when list length and every item label match verbatim."
+    },
+    {
+      "id": "R74_mathcha_dialog_check_glyph",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "mathcha"
+      ],
+      "path_regex": "^dialog/checks$",
+      "kind": "mathcha_checks_leading_tick",
+      "rationale": "Strip leading decorative '✓ ' tick glyphs from checked dialog checkbox labels when list length, boolean states, and labels match verbatim."
+    },
+    {
+      "id": "R75_dynalist_date_icon_glyph",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "dynalist"
+      ],
+      "path_regex": "^tree/\\d+/t$",
+      "kind": "dynalist_date_icon_strip",
+      "rationale": "Strip decorative calendar glyphs (▦/📅/🗓) before inline date tokens and normalize single spaces when remaining text matches byte-for-byte."
+    },
+    {
+      "id": "R76_dcode_warning_glyph",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "dcode"
+      ],
+      "path_regex": "^out__results(/\\d+)?$",
+      "kind": "dcode_warning_glyph",
+      "rationale": "Strip leading decorative '⚠ ' warning glyph from countdown solver 'not found' banners when remaining text matches byte-for-byte."
+    },
+    {
+      "id": "R77_everdo_head_badge_ws",
+      "category": "C1_span_concat_ws",
+      "apps": [
+        "everdo"
+      ],
+      "path_regex": "^head/badge$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Normalize missing spaces at adjacent <span> boundaries between header count badges and labels (e.g., '2Notes' == '2 Notes')."
+    },
+    {
+      "id": "R78_bejson_chinese_colon",
+      "category": "C1_cn_colon",
+      "apps": [
+        "bejson"
+      ],
+      "path_regex": "^xmlOutputVisibleLines$",
+      "kind": "bejson_cn_error_colon",
+      "rationale": "Equivalence between full-width colon (U+FF1A) and ASCII colon (':') in localized XML conversion-error banners when all remaining characters match verbatim."
+    },
+    {
+      "id": "R79_tablesgen_col_pad",
+      "category": "C1_table_col_pad",
+      "apps": [
+        "tablesgen"
+      ],
+      "path_regex": "^outputLines/\\d+$",
+      "kind": "tablesgen_delim_col_pad",
+      "rationale": "Ignore extra column-alignment padding spaces around '&' (LaTeX) or '|' (Markdown) table delimiters when cell contents match verbatim."
+    },
+    {
+      "id": "R80_teamup_row_event_icon_ws",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "teamup"
+      ],
+      "path_regex": "^(rows/\\d+|events/\\d+/text)$",
+      "kind": "teamup_icon_ws",
+      "rationale": "Strip decorative repeat/view glyphs (↻/👁) and collapse whitespace at adjacent <span> time/title boundaries when remaining text matches byte-for-byte."
+    },
+    {
+      "id": "R81_obsidian_preview_bullet_nl",
+      "category": "C1_list_bullet_chrome",
+      "apps": [
+        "obsidian"
+      ],
+      "path_regex": "^preview$",
+      "kind": "obsidian_preview_bullet",
+      "rationale": "Strip standalone list-bullet lines ('•') rendered separately in Markdown preview when all preview body text matches byte-for-byte."
+    },
+    {
+      "id": "R82_freecodeformat_charcount_comma",
+      "category": "C2_num_comma",
+      "apps": [
+        "freecodeformat"
+      ],
+      "path_regex": "^out_char-count$",
+      "kind": "char_count_comma",
+      "rationale": "Thousand-separator equivalence in character count labels ('2,316 chars' == '2316 chars') when numeric value and unit match verbatim."
+    },
+    {
+      "id": "R83_milanote_element_link_icon",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "milanote"
+      ],
+      "path_regex": "^elements/\\d+/text$",
+      "kind": "milanote_link_prefix",
+      "rationale": "Strip decorative leading '⟋ | ' link-icon prefix from link-card element text when body text matches byte-for-byte."
+    },
+    {
+      "id": "R84_pdfxchange_tool_icon",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "pdfxchange"
+      ],
+      "path_regex": "^tool$",
+      "kind": "pdfxchange_tool_icon",
+      "rationale": "Strip leading decorative icon glyphs (e.g., '✋\\nHand' == 'Hand') from active tool button labels when the tool name matches verbatim."
+    },
+    {
+      "id": "R85_timecamp_date_label_dash",
+      "category": "C1_typography_dash",
+      "apps": [
+        "timecamp"
+      ],
+      "path_regex": "^date_label$",
+      "kind": "en_dash_hyphen_eq",
+      "rationale": "Equivalence between en-dash U+2013 ('–') and ASCII hyphen ('-') in date-range labels when all dates and durations match verbatim."
+    },
+    {
+      "id": "R86_dcode_sigma_glyph",
+      "category": "C1_math_glyph",
+      "apps": [
+        "dcode"
+      ],
+      "path_regex": "^out__results(/\\d+)?$",
+      "kind": "dcode_sigma_glyph",
+      "rationale": "Equivalence between summation symbol ∑ (U+2211) and Greek capital sigma Σ (U+03A3) in magic-square sum labels."
+    },
+    {
+      "id": "R87_tablesgen_svg_url_pct_case",
+      "category": "C1_url_pct_case",
+      "apps": [
+        "tablesgen"
+      ],
+      "path_regex": "^dialogFields/image-dialog/image-url$",
+      "kind": "url_pct_hex_case",
+      "rationale": "RFC 3986 case-insensitive hex equivalence for URL percent-encoding sequences (%3c == %3C) when all other characters match byte-for-byte."
+    },
+    {
+      "id": "R88_calcnet_sci_input_op_ws",
+      "category": "C1_expr_ws",
+      "apps": [
+        "calculator_net"
+      ],
+      "path_regex": "^sciInput$",
+      "kind": "ws_collapse_exact",
+      "rationale": "Normalize spaces around arithmetic operators in scientific calculator expression display ('π×2 =' == 'π × 2 =') when all digits and operators match verbatim."
+    },
+    {
+      "id": "R89_mathcha_dialog_warn_glyph",
+      "category": "C1_decorative_icon",
+      "apps": [
+        "mathcha"
+      ],
+      "path_regex": "^dialog/body$",
+      "kind": "mathcha_leading_warn",
+      "rationale": "Strip standalone leading '⚠\\n' warning-icon line from alert dialogs when body text matches byte-for-byte."
+    }
+  ]
+}

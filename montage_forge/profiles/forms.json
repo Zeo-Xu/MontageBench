@@ -1,0 +1,19 @@
+{
+ "_doc": "Machine-readable application form parameters (human guide in profiles/README.md). Tools select one row from tier_config.json['form']; tier_config.crawl_saturation and tier_config.deps_cfg can override individual keys.",
+ "_version": "forms/2.0",
+ "toolsite": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 3, "thr": 0.02, "trace": true, "footprint": true, "combo": true, "combo_view_cap": 3, "merge_classes": true, "rightclick": false, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": false, "deps_scope": "full"},
+ "single_webapp": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 3, "thr": 0.02, "trace": true, "footprint": true, "combo": true, "combo_view_cap": 3, "merge_classes": true, "rightclick": false, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": false, "deps_scope": "full"},
+ "web_local": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 3, "thr": 0.02, "trace": true, "footprint": true, "combo": true, "combo_view_cap": null, "merge_classes": true, "rightclick": false, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": true, "deps_scope": "full"},
+ "electron": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 4, "thr": 0.02, "trace": true, "footprint": true, "combo": true, "combo_view_cap": null, "merge_classes": true, "rightclick": false, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": true, "deps_scope": "full"},
+ "native": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 4, "thr": 0.02, "trace": false, "footprint": true, "combo": true, "combo_view_cap": null, "merge_classes": true, "rightclick": true, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": true, "deps_scope": "full"},
+ "saas": {"profile": "README.md", "min_rounds": 3, "cap_rounds": 5, "thr": 0.02, "trace": false, "footprint": true, "combo": false, "combo_view_cap": null, "merge_classes": false, "rightclick": false, "new_view_as_page": true, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": false, "deps_scope": "full"},
+ "tool_hub": {"profile": "README.md", "min_rounds": 2, "cap_rounds": 3, "thr": 0.02, "trace": true, "footprint": true, "combo": false, "combo_view_cap": null, "merge_classes": true, "rightclick": false, "new_view_as_page": false, "hard_cap": 300, "scope_target": 270, "scope_full_below": 400, "statemodel": false, "deps_scope": "tool_hub", "one_per_template": true},
+ "_aliases": {"SaaS": "saas", "Electron": "electron", "tool": "toolsite", "desktop": "native", "native_desktop": "native", "electron_local": "electron", "tool-hub": "tool_hub", "hub": "tool_hub"},
+ "_notes": {
+  "statemodel": "State-model integration: reads deps/statemodel.json by default for stateful forms (native, electron, web_local); disabled by default for saas, toolsite, single_webapp, and tool_hub; override per app via tier_config.deps_cfg.statemodel.",
+  "combo_view_cap": "Candidate explosion guard: defaults to 3 on toolsite and single_webapp (keeps top-3 overlapping read views per writer, at least 1 per read view, plus reload/reopen and already-signed candidates); override via tier_config.deps_cfg.combo_view_cap.",
+  "electron.rightclick": "Electron apps follow web conventions and skip right-click probing by default.",
+  "tool_hub": "Multi-tool hub sites: hard_cap=300, scope_target=270, dependency discovery stays within each tool and shared site-level state (deps_scope=tool_hub) without cross-tool combinatorial pairs.",
+  "hard_cap": "In-scope feature-cell hard cap: unified at 300 across all forms (scope_target=270, full crawl when estimated <400). Approved exceptions up to 500 (saas/native only) are governed by tools/lib/cell_cap.py."
+ }
+}

@@ -1,0 +1,58 @@
+folder	app	code	name	domain	platform	videos	hours	heldout_total	release_split
+webaim_contrast	webaim_contrast	WAC	WebAIM Contrast Checker	E	Web	48	0.84	63	public
+mdtotext	mdtotext	MDT	MDtoText	E	Web	34	0.78	37	public
+mathcha	mathcha	MTC	Mathcha	D	Web	65	1.19	222	public
+seqdiagram	seqdiagram	SQD	SequenceDiagram.org	D	Web	36	0.47	99	public
+seatable	seatable	SEA	SeaTable	B	SaaS	110	1.10	190	public
+tableconvert	tableconvert	TBC	TableConvert	B	Web	159	0.93	321	public
+dynalist	dynalist	DYN	Dynalist	A	Desktop	50	0.65	105	public
+checkvist	checkvist	CKV	Checkvist	A	SaaS	64	0.84	137	public
+moneycalendar	moneycalendar	MCL	Money Calendar	C	Desktop	81	1.39	173	public
+kittysplit	kittysplit	KTS	Kittysplit	C	Web	103	1.66	97	public
+cssgradient	cssgradient	CSG	CSS Gradient	E	Web	29	0.33	48	public
+tablesgen	tablesgen	TBG	Tables Generator	B	Web	169	2.79	299	public
+html_cleaner	html_cleaner	HTC	HTML Cleaner	E	Web	25	0.45	100	public
+epochconverter	epochconverter	EPC	EpochConverter	E	Web	60	1.17	127	public
+workflowy	workflowy	WFY	WorkFlowy	A	SaaS	47	0.61	118	public
+amortization	amortization	AMC	Amortization-Calc	C	Web	95	1.51	96	public
+codebeautify	codebeautify	CBF	CodeBeautify	E	Web	178	3.89	336	public
+freecodeformat	freecodeformat	FCF	FreeCodeFormat	E	Web	175	5.41	470	public
+calculator_net	calculator_net	CAL	Calculator.net	F	Web	212	5.05	479	public
+fork	fork	FRK	Fork	E	Desktop	198	4.62	279	public
+boxentriq	boxentriq	BXQ	Boxentriq	F	Web	117	1.36	356	public
+bejson	bejson	BJS	BeJSON	E	Web	85	1.93	229	public
+jsonformatter	jsonformatter	JSF	JSON Formatter	E	Web	26	0.47	84	public
+convertcsv	convertcsv	CCV	ConvertCSV	B	Web	368	8.57	405	public
+123formbuilder	123formbuilder	FMB	123FormBuilder	B	SaaS	81	1.41	97	public
+pdfxchange	pdfxchange	PDX	PDF-XChange Editor	D	Desktop	38	0.54	68	public
+tournify	tournify	TRN	Tournify	A	SaaS	39	0.65	100	public
+ticktick	ticktick	TTK	TickTick	A	Desktop	201	5.36	230	public
+everdo	everdo	EVD	Everdo	A	Desktop	86	1.09	172	public
+diffchecker	diffchecker	DFC	Diffchecker	E	Web	43	0.88	82	public
+enpass	enpass	ENP	Enpass	D	Desktop	105	2.63	189	public
+convertcase	convertcase	CCS	Convert Case	E	Web	132	4.24	445	public
+devglan	devglan	DVG	Devglan Online Tools	E	Web	57	0.89	279	public
+omnicalculator	omnicalculator	OMN	Omni Calculator	F	Web	349	12.39	444	public
+rapidtables	rapidtables	RPT	RapidTables	F	Web	231	3.63	140	gated
+dcode	dcode	DCD	dCode	F	Web	145	1.55	373	gated
+teamup	teamup	TMU	Teamup Calendar	A	SaaS	42	0.75	108	gated
+goodbudget	goodbudget	GBG	Goodbudget	C	SaaS	81	1.52	132	gated
+bitrix24	bitrix24	BTX	Bitrix24	A	SaaS	175	2.46	244	gated
+milanote	milanote	MLN	Milanote	D	SaaS	51	0.73	90	gated
+clickup	clickup	CKU	ClickUp	A	Desktop	379	7.63	251	gated
+igradeplus	igradeplus	IGP	iGradePlus	B	SaaS	170	3.86	258	gated
+timecamp	timecamp	TCP	TimeCamp	A	SaaS	148	2.68	217	gated
+brabio	brabio	BRB	Brabio!	A	SaaS	94	1.46	165	gated
+asana	asana	ASN	Asana	A	SaaS	178	2.45	273	gated
+qianji	qianji	QJI	Qianji	C	Desktop	54	1.17	128	gated
+postman	postman	PMN	Postman	E	Desktop	115	1.29	192	gated
+codecogs	codecogs	CCG	CodeCogs Equation Editor	D	Web	60	0.52	167	gated
+airtable	airtable	AIR	Airtable	B	SaaS	131	2.88	131	gated
+trello	trello	TRL	Trello	A	SaaS	124	2.37	150	gated
+myinfo	myinfo	MYI	MyInfo	D	Desktop	75	1.26	104	gated
+toggl2	toggl2	TGL	Toggl Focus	A	SaaS	122	1.72	263	gated
+evernote	evernote	EVN	Evernote	D	SaaS	84	2.08	155	gated
+obsidian	obsidian	OBS	Obsidian	D	Desktop	170	1.35	297	gated
+calcsoup	calcsoup	CSP	CalculatorSoup	F	Web	313	14.98	706	gated
+acetext	acetext	ACE	AceText	D	Desktop	195	2.66	266	gated
+anydo	anydo	ADO	Any.do	A	SaaS	69	0.79	160	gated

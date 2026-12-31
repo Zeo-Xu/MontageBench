@@ -1,0 +1,27 @@
+{
+  "schema_version": "stage5.runtime_profile.v1",
+  "app_id": "REPLACE_APP_ID",
+  "platform": "desktop",
+  "backend": "uia",
+  "display": {
+    "width": 1280,
+    "height": 800,
+    "device_scale_factor": 1.0
+  },
+  "locale": "en-US",
+  "timezone": "UTC",
+  "runtime_baseline": {
+    "os": "Windows 11",
+    "app_version": "1.0.0"
+  },
+  "gesture_settle_ms": 150,
+  "dialog_policy": "auto_accept",
+  "target_entry": {
+    "orig": {
+      "cmd": ["C:\\Program Files\\App\\app.exe"],
+      "processes": ["app.exe"],
+      "reset_hook": "scripts/reset_orig.ps1"
+    }
+  },
+  "task_overrides": {}
+}

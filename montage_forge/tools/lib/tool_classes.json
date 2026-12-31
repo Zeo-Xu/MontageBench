@@ -1,0 +1,646 @@
+{
+  "version": 2,
+  "doc": "Shared-tool two-class registry (must vs ref). 'must' tools are canonical across all apps (local overrides in app_tools/ require explicit approval to pass preflight); 'ref' tools may be freely copied or customized per app. Keys are filenames under app_tools/.",
+  "roots": {
+    "$TOOLS": "tools"
+  },
+  "tools": {
+    "montage-forge": {
+      "class": "ref",
+      "group": "ops",
+      "src": "$TOOLS/bin/montage-forge"
+    },
+    "candidates.py": {
+      "class": "ref",
+      "group": "deps",
+      "src": "$TOOLS/deps/candidates.py"
+    },
+    "classes.py": {
+      "class": "ref",
+      "group": "deps",
+      "src": "$TOOLS/deps/classes.py"
+    },
+    "scale.py": {
+      "class": "must",
+      "group": "deps",
+      "src": "$TOOLS/deps/scale.py"
+    },
+    "graph.py": {
+      "class": "ref",
+      "group": "deps",
+      "src": "$TOOLS/deps/graph.py"
+    },
+    "patterns.py": {
+      "class": "ref",
+      "group": "deps",
+      "src": "$TOOLS/deps/patterns.py"
+    },
+    "sign.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/deps/sign.py"
+    },
+    "ui_diff.py": {
+      "class": "must",
+      "group": "deps",
+      "src": "$TOOLS/deps/ui_diff.py"
+    },
+    "cell_fallback.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/explore/cell_fallback.py"
+    },
+    "compare_catalog.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/compare_catalog.py"
+    },
+    "crawl_cell.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/crawl_cell.py"
+    },
+    "ctl_probe.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/explore/ctl_probe.py"
+    },
+    "derive_cells.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/explore/derive_cells.py"
+    },
+    "__init__.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/__init__.py"
+    },
+    "backend_base.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/backend_base.py"
+    },
+    "backend_cdp.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/backend_cdp.py"
+    },
+    "backend_sim.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/backend_sim.py"
+    },
+    "backend_uia.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/backend_uia.py"
+    },
+    "engine.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/engine.py"
+    },
+    "matrix.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/engine/matrix.py"
+    },
+    "precrawl_scope.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/precrawl_scope.py"
+    },
+    "saturation.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/explore/saturation.py"
+    },
+    "explore/__init__.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/tracer/__init__.py"
+    },
+    "df_hook.js": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/tracer/guest/df_hook.js"
+    },
+    "tracer.py": {
+      "class": "ref",
+      "group": "explore",
+      "src": "$TOOLS/explore/tracer/tracer.py"
+    },
+    "check_done_deps.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/check_done_deps.py"
+    },
+    "deps_gate1b.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/deps_gate1b.py"
+    },
+    "driver_lint.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/driver_lint.py"
+    },
+    "env_preflight.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/env_preflight.py"
+    },
+    "explore_gate1.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/explore_gate1.py"
+    },
+    "gate_pass.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/gate_pass.py"
+    },
+    "tier_config_check.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/tier_config_check.py"
+    },
+    "fill_gt.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/fill_gt.py"
+    },
+    "gen_heldout.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/gen_heldout.py"
+    },
+    "heldout_check.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/heldout_check.py"
+    },
+    "count_content.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/count_content.py",
+      "note": "计数断言配内容断言审计(离线机检 / heldout_check / preflight ⑭ / 门2 同读)"
+    },
+    "count_content_fix.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/count_content_fix.py",
+      "note": "montage-forge heldout count-content check / fix(离线补断言，缺省 dry-run)"
+    },
+    "heldout_llm_families_prompt.txt": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/heldout_llm_families_prompt.txt"
+    },
+    "heldout_llm_review.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/heldout_llm_review.py"
+    },
+    "heldout_llm_review_prompt.txt": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/heldout_llm_review_prompt.txt"
+    },
+    "heldout_gate.py": {
+      "class": "must",
+      "group": "judge",
+      "src": "$TOOLS/heldout/heldout_gate.py"
+    },
+    "gapbook.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/heldout/gapbook.py"
+    },
+    "heldout_gen.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/heldout_gen.py"
+    },
+    "sign_task.sh": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/sign_task.sh"
+    },
+    "heldout_precheck.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/heldout_precheck.py"
+    },
+    "judge_selfcheck.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/judge_selfcheck.py"
+    },
+    "mutant_check.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/mutant_check.py"
+    },
+    "probe_logic.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/probe_logic.py"
+    },
+    "probe_states.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/heldout/probe_states.py"
+    },
+    "redteam.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/redteam.py"
+    },
+    "stub_calib.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/stub_calib.py"
+    },
+    "acceptance.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/acceptance.py"
+    },
+    "preflight.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/preflight.py"
+    },
+    "prerun.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/heldout/prerun.py"
+    },
+    "app_ext.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/app_ext.py"
+    },
+    "audit_contract_leak.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/audit_contract_leak.py"
+    },
+    "aux_mislabel.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/aux_mislabel.py"
+    },
+    "comparators.py": {
+      "class": "must",
+      "group": "judge",
+      "src": "$TOOLS/lib/comparators.py"
+    },
+    "deploy_readkit.py": {
+      "class": "must",
+      "group": "readkit",
+      "src": "$TOOLS/lib/deploy_readkit.py"
+    },
+    "fields_map.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/fields_map.py"
+    },
+    "forms.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/forms.py"
+    },
+    "guest_client.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/guest_client.py"
+    },
+    "heldout_common.py": {
+      "class": "must",
+      "group": "units",
+      "src": "$TOOLS/lib/heldout_common.py"
+    },
+    "judge.py": {
+      "class": "must",
+      "group": "judge",
+      "src": "$TOOLS/lib/judge.py"
+    },
+    "mech_base.py": {
+      "class": "must",
+      "group": "readkit",
+      "src": "$TOOLS/lib/mech_base.py"
+    },
+    "mode_fields.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/mode_fields.py"
+    },
+    "forge_paths.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/forge_paths.py"
+    },
+    "oracle_contract.py": {
+      "class": "must",
+      "group": "judge",
+      "src": "$TOOLS/lib/oracle_contract.py"
+    },
+    "oracle_selftest.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/oracle_selftest.py"
+    },
+    "overrides.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/overrides.py"
+    },
+    "probe.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/lib/probe.py"
+    },
+    "split_struct.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/split_struct.py"
+    },
+    "read_stable.py": {
+      "class": "must",
+      "group": "readkit",
+      "src": "$TOOLS/lib/read_stable.py"
+    },
+    "readkit.py": {
+      "class": "must",
+      "group": "readkit",
+      "src": "$TOOLS/lib/readkit.py"
+    },
+    "readkit_js.py": {
+      "class": "must",
+      "group": "readkit",
+      "src": "$TOOLS/lib/readkit_js.py"
+    },
+    "receipts.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/lib/receipts.py"
+    },
+    "rules.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/rules.py"
+    },
+    "rules_content.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/rules_content.py"
+    },
+    "tool_classes.json": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/tool_classes.json"
+    },
+    "twin_anchor.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/twin_anchor.py"
+    },
+    "units.py": {
+      "class": "must",
+      "group": "units",
+      "src": "$TOOLS/lib/units.py"
+    },
+    "sc_common.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/showcase/sc_common.py"
+    },
+    "record_verify.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/gates/record_verify.py",
+      "note": "Stage gate script"
+    },
+    "frames_check.py": {
+      "class": "ref",
+      "group": "showcase",
+      "src": "$TOOLS/gates/frames_check.py",
+      "note": "Stage gate script"
+    },
+    "showcase_gate2.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/showcase_gate2.py",
+      "note": "Showcase Gate 2 verifier"
+    },
+    "sign_record.py": {
+      "class": "must",
+      "group": "ledger",
+      "src": "$TOOLS/showcase/sign_record.py"
+    },
+    "sc_design.py": {
+      "class": "ref",
+      "group": "design",
+      "src": "$TOOLS/showcase/sc_design.py"
+    },
+    "cdp_fast.py": {
+      "class": "ref",
+      "group": "lib_ref",
+      "src": "$TOOLS/lib/cdp_fast.py",
+      "note": "CDP driver acceleration helpers"
+    },
+    "scope_filter.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/scope_filter.py",
+      "note": "范围内实际出现页 + 壳子效果(门1 / 候选 / 门1b 同一口径)"
+    },
+    "judge_mask.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/showcase/judge_mask.py",
+      "note": "展示题判卷自检(held-out 同口径)/ 判卷掩码"
+    },
+    "demos.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/demos.py",
+      "note": "展示层录像目录约定(final / attempts / rejected / pruned；冻结、演示清单、打包只读 final)"
+    },
+    "sc_prune.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/showcase/sc_prune.py",
+      "note": "冻结前展示视频最小覆盖检查与精简(门3 读它的报告与冻结候选清单)"
+    },
+    "field_class_expand.py": {
+      "class": "ref",
+      "group": "lib",
+      "src": "$TOOLS/lib/field_class_expand.py",
+      "note": "field_class 通配展开成精确键"
+    },
+    "review_override.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/review_override.py",
+      "note": "审题门与判卷自检 override 注册表(门2 / held-out 门 / 缺口账本同读)"
+    },
+    "display_rules.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/display_rules.py"
+    },
+    "stub_gen.py": {
+      "class": "ref",
+      "group": "heldout",
+      "src": "$TOOLS/heldout/stub_gen.py",
+      "note": "红队表壳生成 + 开工前自检(held-out 流水线 run 启动时调用)"
+    },
+    "freeze_lint.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/lib/freeze_lint.py",
+      "note": "Pre-freeze task lint (preflight check 12)"
+    },
+    "env_doctor.py": {
+      "class": "ref",
+      "group": "runtime",
+      "src": "$TOOLS/runtime/env_doctor.py",
+      "note": "Environment readiness check (montage-forge env doctor)"
+    },
+    "idloc_lint.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/drive/idloc_lint.py",
+      "note": "Stage 5B/Gate 4 automated AST & CORE.sha256 linter for tools/idloc/ext/*.py"
+    },
+    "da.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/drive/da.py",
+      "note": "Stage 5B driver static AST audit (R1/R2-gt/R3) + two-phase DEPENDENCY_CHECK"
+    },
+    "nv_queue.py": {
+      "class": "must",
+      "group": "drive",
+      "src": "$TOOLS/drive/nv_queue.py",
+      "note": "Step 0 extractor for Stage 4 _nv / nonvisible_fields review queue"
+    },
+    "probe_ids.py": {
+      "class": "must",
+      "group": "drive",
+      "src": "$TOOLS/drive/probe_ids.py",
+      "note": "Stage 5A/5B idempotent original-site probe -> view/inventory_probe.json"
+    },
+    "lock.py": {
+      "class": "must",
+      "group": "drive",
+      "src": "$TOOLS/drive/lock.py",
+      "note": "Stage 5B dual-run reset + clock-shift locker -> drive/LOCKED.tsv (per-task slice SHAs)"
+    },
+    "dead_paths.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/drive/dead_paths.py",
+      "note": "Stage 5B uncovered callsite classifier (a/b/c) -> drive/DEAD_PATHS.tsv"
+    },
+    "strict_rules.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/drive/strict_rules.py",
+      "note": "Stage 5B/5C read-only minimal equivalence subset generator -> drive/STRICT_RULES.tsv"
+    },
+    "spot_check.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/drive/spot_check.py",
+      "note": "Stage 5C 7-slice offline SHA verifier + clean-env risk-weighted rerun -> drive/spot_check_report.json"
+    },
+    "api_index.py": {
+      "class": "ref",
+      "group": "drive",
+      "src": "$TOOLS/drive/api_index.py",
+      "note": "Auto-generates standards/IDLOC_API.md from idloc.API_META excluding DEPRECATED.json"
+    },
+    "doctor.py": {
+      "class": "ref",
+      "group": "drive",
+      "src": "$TOOLS/drive/doctor.py",
+      "note": "Environment, idloc CORE.sha256, workspace, and live CDP/UIA endpoint preflight checker"
+    },
+    "run.py": {
+      "class": "ref",
+      "group": "drive",
+      "src": "$TOOLS/drive/run.py",
+      "note": "Single-task runner (--target orig|replica) + --verify-branch helper"
+    },
+    "idcheck.py": {
+      "class": "ref",
+      "group": "drive",
+      "src": "$TOOLS/drive/idcheck.py",
+      "note": "Evaluator-only read-only replica ID smoke check (NEVER shipped in taskbook/)"
+    },
+    "view_build.py": {
+      "class": "must",
+      "group": "view",
+      "src": "$TOOLS/view/view_build.py",
+      "note": "Stage 5C 4-source closure compiler -> view/REPLICA_VIEW.candidate.tsv + VIEW_EVIDENCE.json"
+    },
+    "view_sync.py": {
+      "class": "must",
+      "group": "view",
+      "src": "$TOOLS/view/view_sync.py",
+      "note": "Stage 5C candidate->verified promoter + circuit-breaker atomic publish to taskbook/id_kit/REPLICA_VIEW.tsv"
+    },
+    "view_contract.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/view/view_contract.py",
+      "note": "Stage 5C read-only audit #1: view-evidence sync, source SHAs, closed ROLES, acyclic containers, canonical_key"
+    },
+    "view_audit.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/view/view_audit.py",
+      "note": "Stage 5C read-only audit #2: anti-spoiler, no ordinal indexing, desc_check quote invariant"
+    },
+    "view_pack.py": {
+      "class": "must",
+      "group": "view",
+      "src": "$TOOLS/view/view_pack.py",
+      "note": "Stage 5C packager -> GIVEN_TASK.md, SHA256SUMS, FREEZE.md, MANIFEST.sha256"
+    },
+    "view_pack_audit.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/view/view_pack_audit.py",
+      "note": "Stage 5C read-only audit #3: reference closure, action VIEW_DROP cascade, strict whitelist & cross-dict anti-leak"
+    },
+    "stage5_gate4.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/stage5_gate4.py",
+      "note": "Gate 4 HMAC signer (idloc-lint + da + locked tasks + HITL #1 + tool_gap slice anchor)"
+    },
+    "stage5_gate5.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/stage5_gate5.py",
+      "note": "Gate 5 HMAC signer (Gate 4 verify + 3 view audits + spot_check_report + HITL #2 + whitelist)"
+    },
+    "stage5_gate_pass.py": {
+      "class": "must",
+      "group": "gates",
+      "src": "$TOOLS/gates/stage5_gate_pass.py",
+      "note": "Unified Stage 1-5 HMAC verifier & Stage 4/5 signer"
+    },
+    "stage5_common.py": {
+      "class": "must",
+      "group": "lib",
+      "src": "$TOOLS/lib/stage5_common.py",
+      "note": "Stage 50 shared schemas, TSV atomic I/O, slice-SHA256 & anomaly calculators"
+    }
+  }
+}

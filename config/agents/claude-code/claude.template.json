@@ -1,0 +1,12 @@
+{
+  "hasCompletedOnboarding": true,
+  "bypassPermissionsModeAccepted": true,
+  "projects": {
+    "C:/Benchmark": {
+      "hasTrustDialogAccepted": true
+    },
+    "C:/rebuild": {
+      "hasTrustDialogAccepted": true
+    }
+  }
+}

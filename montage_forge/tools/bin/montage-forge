@@ -1,0 +1,140 @@
+#!/bin/bash
+# montage-forge — MontageForge unified CLI entry point (Stages 00–50).
+#   montage-forge <stage> <cmd> [args...]   stage in env / explore / deps / showcase / heldout / drive / view / gates / review / lib
+#   montage-forge help | montage-forge <stage> help    list commands; montage-forge version prints version, commit, and skill root
+set -uo pipefail
+BIN=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); TOOLS=$(dirname "$BIN"); SKILL=$(dirname "$TOOLS")
+PY=${PYTHON:-python3}
+export PYTHONDONTWRITEBYTECODE=${PYTHONDONTWRITEBYTECODE:-1}
+export MONTAGE_FORGE_ROOT="${MONTAGE_FORGE_ROOT:-$SKILL}"
+
+stage=${1:-help}; shift || true
+cmd=${1:-help}; [ $# -gt 0 ] && shift
+
+run_py() { local f=$1; shift; exec "$PY" "$f" "$@"; }
+
+# ---- Command table: <stage>:<cmd> -> script (relative to tools/)
+table() {
+cat <<'T'
+env:doctor                runtime/env_doctor.py               Verify local Python, binaries, LLM backend, and optional live CDP/guest endpoints
+env:init                  runtime/init_app.py                 Initialize a new MontageForge app workspace (--app <name> --form <form>)
+env:preflight             gates/env_preflight.py              Gate A: driver_lint + overrides + tier_config (--live for online probe)
+env:reader-lint           runtime/reader_scope_lint.py        Static reach-scope lint for SNAP_JS readers (--app .)
+env:reader-probe          runtime/reader_scope_probe.py       Dynamic reach-scope fixture probe (--app .)
+explore:crawl-cell        explore/crawl_cell.py               Crawl one cell (engine + rounds / right-click / rw-log)
+explore:saturation        explore/saturation.py               A2 stop-crawl saturation check (--write -> exploration/saturation.json)
+explore:scope             explore/precrawl_scope.py           Pre-crawl scope planning for oversized apps
+explore:rw-log            explore/tracer/tracer.py rw-log     Aggregate read/write traces -> exploration/rw_log.json
+explore:cells             explore/derive_cells.py             Derive feature cells (--cells-out exploration/cells_a3.json --fields fields.json)
+explore:fallback          explore/cell_fallback.py            Check whether cell derivation passes or needs manual fallback
+explore:compare-catalog   explore/compare_catalog.py          Reconcile catalog against derived cells
+explore:probe             explore/ctl_probe.py                A6 control probe: run / untestable / conclude / verify
+explore:conclude          explore/ctl_probe.py conclude       Summarize control verdicts -> exploration/controls.json
+explore:reveal            explore/reveal.py                   Find setup sequences for hidden controls
+deps:views                deps/candidates.py views            List read views -> deps/read_views.json
+deps:candidates           deps/candidates.py build            Build dependency candidates + NP filtering -> deps/candidates.jsonl
+deps:classes              deps/classes.py                     Merge into equivalence classes -> deps/classes.json
+deps:budget               deps/scale.py budget                Scale budget and merge-health gate
+deps:reload-dedup         deps/scale.py reload-dedup          Validate/normalize deps/reload_dedup.jsonl
+deps:sign                 deps/sign.py                        E6 real-machine dependency signing -> deps/sign_log, verdicts.json
+deps:graph                deps/graph.py                       Build labeled dependency graph (18 classes / 7 dims) -> deps/dep_graph.json
+deps:patterns             deps/patterns.py                    Check dependency pattern library coverage -> deps/patterns_check.json
+deps:datamodel            deps/datamodel.py                   Soft entity x reader data-model check -> deps/datamodel.json
+deps:factorize            deps/factorize.py                   Factorized two-stage signing (deps_mode=factorized)
+deps:breaker              deps/breaker.py                     Signing error-rate circuit breaker: status / scan / resume
+deps:mr-trial             deps/mr_trial.py                    One-write multi-read signing trial
+deps:statemodel           deps/statemodel.py                  State model deps/statemodel.json: init / check / gen
+deps:sm-merge             deps/sm_merge.py                    Merge external state-model signing receipts
+deps:canon                lib/canon.py                        Canonical dependency class mapping -> deps/canon_map.json
+showcase:sign             showcase/sign_record.py             Single-task real-machine signing + synchronized screen recording
+showcase:demos            lib/demos.py                        Showcase video layout: status / export --out <bundle>/demos
+showcase:prune            showcase/sc_prune.py                Minimal-cover showcase video pruning before seal
+showcase:seal             gates/record_verify.py --seal --min-tests 1 --tier3-min-tests 1   Gate 3: rebuild manifest + verify videos -> gate_pass_3
+showcase:manifest         showcase/sc_common.py manifest      Export logs/showcase/demo_manifest.json after F/D close
+showcase:judge-mask       showcase/judge_mask.py              Showcase judge self-check and mask builder
+showcase:hints            lib/sm_coverage.py                  Soft state-transition coverage hints
+heldout:sign              heldout/sign_task.sh                Single-task real-machine held-out signing (bash)
+heldout:gapbook           heldout/gapbook.py                  Gap ledger: init / refresh / claim / attempt / waive / status
+heldout:gen               heldout/gen_heldout.py              Held-out generator: catalog / build / merge / single / tstate / opportunities
+heldout:catalog           heldout/gen_heldout.py              Alias for heldout:gen
+heldout:check             heldout/heldout_check.py            Offline held-out gate (--stage pre / post)
+heldout:count-content     heldout/count_content_fix.py        Count-assertion content-pairing check/fix (A4)
+heldout:probe-logic       heldout/probe_logic.py              Logic-point probe: plan / run / check
+heldout:probe-states      heldout/probe_states.py             Real-machine N-run replay for GT freezing
+heldout:fill-gt           heldout/fill_gt.py                  Populate $GT placeholders from real-machine runs
+heldout:mutant            heldout/mutant_check.py             Mutant gate
+heldout:selfcheck         heldout/judge_selfcheck.py          Judging self-consistency gate
+heldout:redteam           heldout/redteam.py                  Red-team naive-stub gate
+heldout:stub-gen          heldout/stub_gen.py                 Red-team stub generator and pre-start check
+heldout:review            heldout/heldout_llm_review.py       LLM task review gate and family clustering
+heldout:stub-calib        heldout/stub_calib.py               Naive-stub calibration
+heldout:preflight         heldout/preflight.py                Pre-freeze checklist (exit 0 ready / 3 blocked / 2 error)
+heldout:prerun            heldout/prerun.py                   Optional post-hoc replica diagnostic: plan / run / judge
+heldout:acceptance        heldout/acceptance.py               Acceptance summary report
+heldout:freeze-stamp      lib/overrides.py stamp              Write judge_version.json provenance stamp for frozen bundle
+drive:doctor              drive/doctor.py                     Stage 5 preflight: Python, idloc CORE.sha256, workspace & live CDP/UIA probe
+drive:nv-queue            drive/nv_queue.py                   Extract Stage 4 _nv / nonvisible_fields -> drive/nv_review_queue.json
+drive:api-index           drive/api_index.py                  Generate standards/IDLOC_API.md from idloc.API_META
+drive:idloc-lint          drive/idloc_lint.py                 6-rule AST & CORE.sha256 linter for tools/idloc/ext/*.py
+drive:probe-ids           drive/probe_ids.py                  Idempotent original-app probe -> view/inventory_probe.json
+drive:da                  drive/da.py                         Driver static AST audit (R1/R2-gt/R3) + two-phase DEPENDENCY_CHECK
+drive:run                 drive/run.py                        Run one task driver (--target orig|replica) + --verify-branch helper
+drive:lock                drive/lock.py                       Dual-run reset + clock-shift task locker -> drive/LOCKED.tsv
+drive:dead-paths          drive/dead_paths.py                 Classify uncovered driver callsites (a/b/c) -> drive/DEAD_PATHS.tsv
+drive:strict-rules        drive/strict_rules.py               Generate read-only minimal equivalence subset -> drive/STRICT_RULES.tsv
+drive:spot-check          drive/spot_check.py                 7-slice offline SHA verifier + clean-env risk-weighted rerun
+drive:idcheck             drive/idcheck.py                    Evaluator-only read-only replica ID smoke check (never ship in taskbook/)
+view:build                view/view_build.py                  Compile 4-source closure -> view/REPLICA_VIEW.candidate.tsv + VIEW_EVIDENCE.json
+view:sync-evidence        view/view_sync.py                   Promote candidate -> verified & publish taskbook/id_kit/REPLICA_VIEW.tsv
+view:contract             view/view_contract.py               Audit #1: view-evidence sync, source SHAs, roles, acyclic containers, canonical_key
+view:audit                view/view_audit.py                  Audit #2: anti-spoiler, no ordinal indexing & desc_check quote rules
+view:pack                 view/view_pack.py                   Package GIVEN_TASK.md, SHA256SUMS, FREEZE.md, MANIFEST.sha256
+view:pack-audit           view/view_pack_audit.py             Audit #3: closure, VIEW_DROP cascade, strict whitelist & cross-dict anti-leak
+gates:gate1               gates/explore_gate1.py              Gate 1: control/exploration gate -> gate_pass_1 + exploration/gaps_F.json
+gates:gate1b              gates/deps_gate1b.py                Gate 1b: dependency gate -> gate_pass_1b + deps/gaps_D.json
+gates:gate2               gates/showcase_gate2.py             Gate 2 (showcase): F/D ledger coverage and consistency
+gates:gate2-heldout       gates/check_done_deps.py            Gate 2 (held-out final reseal): full held-out seal gate
+gates:gate4               gates/stage5_gate4.py               Gate 4: Stage 5B driver freeze signer -> gate_pass_4.json
+gates:gate5               gates/stage5_gate5.py               Gate 5: Stage 5C replica-view & taskbook freeze signer -> gate_pass_5.json
+gates:pass                gates/stage5_gate_pass.py           Verify HMAC-signed gate_pass_<stage>.json (--verify 1|1b|2|3|4|5)
+gates:driver-lint         gates/driver_lint.py                Gate A driver static lint (VIS_MAP / _nv / append-only readers)
+review:override           lib/review_override.py              Review/selfcheck override registry: add / check
+lib:overrides             lib/overrides.py                    Shared-tool local override registry: scan / check / banner / approve / stamp
+lib:units                 lib/units.py                        Unified unit key library (see lib:units-key)
+lib:deploy-readkit        lib/deploy_readkit.py               Deploy readkit into Forge VM (--dest / --endpoint)
+lib:comparators           lib/comparators.py                  Comparators self-test
+lib:field-class-expand    lib/field_class_expand.py         Expand wildcard tier_config.field_class rules into exact keys
+lib:test                  tests/run_heldout_tests.py          Run Stages 00–40 unit & regression test suite
+lib:test-stage5           tests/test_stage5_suite.py          Run Stage 50 (drive & replica-view + idloc) offline test suite
+T
+}
+
+case "$stage" in
+  help|-h|--help)
+    echo "MontageForge CLI — montage-forge <stage> <cmd> [args...]"
+    table | awk -F'  +' '{k=$1; sub(":", " ", k); printf "  montage-forge %-26s %s\n", k, $3}'
+    exit 0 ;;
+  version)
+    _commit=$(git -C "$SKILL" rev-parse --short HEAD 2>/dev/null || echo "release")
+    echo "montage-forge ($_commit) $SKILL"
+    exit 0 ;;
+esac
+
+if [ "$cmd" = "help" ]; then
+  table | awk -F'  +' -v s="$stage" 'index($1, s":")==1 {k=$1; sub(":", " ", k); printf "  montage-forge %-26s %s\n", k, $3}'
+  exit 0
+fi
+
+if [ "$stage:$cmd" = "lib:units-key" ]; then
+  exec "$PY" -c 'import sys,json; sys.path.insert(0, sys.argv[1]); import units as U; st=json.loads(sys.argv[2]); pg=sys.argv[3] if len(sys.argv)>3 else "_app"
+print(json.dumps({"control": U.control_cell(st), "used": U.used_cells(st), "measured(no_catalog)": U.measured_cell(st), "key": U.key(pg, U.control_cell(st))}, ensure_ascii=False))' "$TOOLS/lib" "$@"
+fi
+
+f=$(table | awk -F'  +' -v k="$stage:$cmd" '$1==k {print $2; exit}')
+[ -z "$f" ] && { echo "montage-forge: unknown command '$stage $cmd' (run 'montage-forge help')" >&2; exit 2; }
+read -r -a fa <<< "$f"; script=${fa[0]}; pre=("${fa[@]:1}")
+case "$script" in
+  *.py) run_py "$TOOLS/$script" "${pre[@]}" "$@" ;;
+  *.sh) exec bash "$TOOLS/$script" "${pre[@]}" "$@" ;;
+  *)    exec "$TOOLS/$script" "${pre[@]}" "$@" ;;
+esac

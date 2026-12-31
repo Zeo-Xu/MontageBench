@@ -1,0 +1,16 @@
+# Core MontageForge gates, comparators, idloc CDP engine (built-in RFC 6455 WebSocket),
+# and offline test suites (`montage-forge lib test` and `montage-forge lib test-stage5`) use ONLY the Python 3.10+
+# standard library. Zero pip packages are required to start.
+#
+# Install optional packages below when you need extra performance or media/desktop features:
+websocket-client>=1.6   # Optional faster WebSocket client for CDP (stdlib fallback built in)
+Pillow>=10.0            # Optional screenshot & image helpers
+numpy>=1.24             # Optional frame comparison helpers
+pytest>=7.4             # Optional test runner
+
+# Optional: Windows native Desktop UIA backend (Stage 50 Desktop apps on Windows)
+# comtypes>=1.2
+# psutil>=5.9
+
+# Optional: video frame alignment helpers (frames_check.py)
+# opencv-python-headless>=4.8

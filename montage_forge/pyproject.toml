@@ -1,0 +1,25 @@
+# Package metadata & optional-dependency reference for MontageForge.
+# Core tools require Python 3.10+ stdlib only (zero mandatory pip packages);
+# run `tools/bin/montage-forge` directly and install optional extras via `pip install -r requirements.txt`.
+[project]
+name = "montage-forge"
+version = "2.0.0"
+description = "MontageForge: End-to-end benchmark construction skill and toolchain (00_env + 5 core stages 10_explore–50_drive_and_view) for MontageBench"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+cdp = ["websocket-client>=1.6"]
+uia = ["comtypes>=1.2; sys_platform == 'win32'", "psutil>=5.9"]
+video = ["Pillow>=10.0", "opencv-python-headless>=4.8", "numpy>=1.24"]
+test = ["pytest>=7.4"]
+all = [
+  "websocket-client>=1.6",
+  "psutil>=5.9",
+  "Pillow>=10.0",
+  "opencv-python-headless>=4.8",
+  "numpy>=1.24",
+  "pytest>=7.4",
+]
