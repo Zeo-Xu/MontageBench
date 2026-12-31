@@ -2,7 +2,7 @@
 
 **MontageBench** is an open-source benchmark for evaluating whether autonomous coding agents can infer the full interactive model of a closed-source software application solely from silent screen recordings and rebuild it as a runnable program (**Video2App**).
 
-> **Links**: Paper (arXiv: coming soon) · [Dataset (Hugging Face)](https://huggingface.co/datasets/Hsuchow/MontageBench-Public) · [Evaluation Guide](docs/EVALUATION.md)
+> **Links**: Paper (arXiv: coming soon) · [Dataset — Public Split (34 Apps)](https://huggingface.co/datasets/Hsuchow/MontageBench-Public) · [Dataset — Research Split (23 Apps, Gated)](https://huggingface.co/datasets/Hsuchow/MontageBench-Research) · [Evaluation Guide](docs/EVALUATION.md)
 
 ---
 
@@ -123,7 +123,7 @@ For authoring new benchmark apps and drivers, see [`montage_forge/README.md`](mo
 
 ## Dataset & Licensing
 
-- **Dataset Access**: For benchmark data download and full 57-app Research Split access instructions, see [`docs/DATA_USE_AGREEMENT.md`](docs/DATA_USE_AGREEMENT.md).
+- **Dataset Access**: [MontageBench-Public (34 Apps)](https://huggingface.co/datasets/Hsuchow/MontageBench-Public) & [MontageBench-Research (23 Apps, Gated)](https://huggingface.co/datasets/Hsuchow/MontageBench-Research) — see [`docs/DATA_USE_AGREEMENT.md`](docs/DATA_USE_AGREEMENT.md) for download commands and Data Use Agreement.
 - **Licensing**: Code under the **MIT License** ([`CODE_LICENSE`](CODE_LICENSE)); dataset under **Non-Commercial Research & Evaluation Only — No AI Model Training** ([`DATA_LICENSE`](DATA_LICENSE)). See [`NOTICE`](NOTICE) for trademark notice and contact information.
 
 ---
