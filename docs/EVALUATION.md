@@ -45,10 +45,10 @@ Replace the placeholder fields (such as `<API-URL>`, `<API-KEY>`, and `<PROVIDER
 | `glm53f` | `glm-5.3-flash` | `ZCode 3.19.1 / CLI 0.18.0` | [`../config/agents/zcode/`](../config/agents/zcode/) |
 | `hy4` | `Hy4` | `CodeBuddy Code 2.185.0` | [`../config/agents/codebuddy/`](../config/agents/codebuddy/) |
 
-**Unified alignment rules (`A1`–`A10`)**:
-- **Single-model lock (`A1`)** and **highest reasoning effort (`A2`)** across main agent, subagents, and compaction.
-- **Native context compaction (`A3`)** and **subagent cap (`A4`)**: max 8 concurrent subagents, nesting depth = 1.
-- **Autonomous & clean sandbox (`A5`–`A8`)**: non-interactive execution; web tools, external skills, MCP servers, cross-session memory, telemetry, and auto-updaters disabled.
+**Unified alignment protocol**:
+- **Single-model lock** and **highest reasoning effort** across main agent, subagents, and compaction.
+- **Native context compaction** and **subagent cap**: max 8 concurrent subagents, nesting depth = 1.
+- **Autonomous & clean sandbox**: non-interactive execution; web tools, external skills, MCP servers, cross-session memory, telemetry, and auto-updaters disabled.
 - **Self-testing & budget**: local Edge/Electron CDP (`127.0.0.1:9333`) + optional `cua-driver` CLI on `PATH` (pass `-WithoutSelfTest` to `setup_build_vm.template.ps1` for the without-self-test ablation); 48-hour wall-clock cap per app.
 
 ---
@@ -120,5 +120,5 @@ python3 eval/scoring/aggregate_scores.py \
 
 ## 4. Evaluating Your Own Model or Agent
 
-- **New LLM on an official harness**: copy a template under [`../config/agents/`](../config/agents/), set `<API-URL>`, `<API-KEY>`, and your model ID while keeping alignment rules `A1`–`A8` intact.
+- **New LLM on an official harness**: copy a template under [`../config/agents/`](../config/agents/), set `<API-URL>`, `<API-KEY>`, and your model ID while keeping the unified alignment protocol intact.
 - **Custom coding agent**: mount only `TASK.md`, `videos/`, and `id_kit/REPLICA_VIEW.tsv` read-only in `C:\rebuild\`; have the agent write its runnable rebuild under `C:\rebuild\replica\` and create `C:\rebuild\DONE` when finished; then score `replica/` with Step 2–3 above.

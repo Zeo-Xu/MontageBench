@@ -25,7 +25,7 @@ A single screen recording reveals only a slice of an application's behavior. **M
 ├── assets/
 │   └── pipeline.png          # End-to-end MontageBench pipeline figure
 ├── docs/
-│   ├── EVALUATION.md         # VM setup, agent alignment (A1–A10), build & replay commands
+│   ├── EVALUATION.md         # VM setup, agent alignment protocol, build & replay commands
 │   └── DATA_USE_AGREEMENT.md # Dataset download guide (34 Public + 23 Gated) & DUA
 ├── config/                   # Native agent templates (6 harnesses / 7 models) & VM setup scripts
 ├── eval/                     # Deterministic comparators, offline scorer, leaderboard aggregator & build launcher
@@ -37,7 +37,7 @@ A single screen recording reveals only a slice of an application's behavior. **M
 
 ## Main Results (Leaderboard)
 
-All seven frontier agents are evaluated inside their official native coding harnesses under a unified alignment protocol (`A1`–`A10`, 48-hour wall-clock budget) using deterministic canonical-ID drivers and exact field-type comparators augmented by the closed 112-rule display-equivalence suite (`W1`–`W10`; zero LLM-as-a-judge).
+All seven frontier agents are evaluated inside their official native coding harnesses under a unified alignment protocol (48-hour wall-clock budget) using deterministic canonical-ID drivers and exact field-type comparators augmented by the closed 112-rule display-equivalence suite (`W1`–`W10`; zero LLM-as-a-judge).
 
 - **`TaskPass`**: Macro-averaged strict end-to-end held-out task pass rate (%) with 95% BCa bootstrap confidence interval (`10,000` resamples, `seed=42`).
 - **`FuncPass`**: Macro-averaged pass rate (%) over deduplicated distinct functional assertions with 95% BCa confidence interval.
@@ -45,7 +45,7 @@ All seven frontier agents are evaluated inside their official native coding harn
 
 ### Full Suite (57 Applications)
 
-> **57 applications** (26 Web, 18 SaaS, 13 Windows Desktop) · **6,871 recordings** (139.84 h) · **11,946 held-out tasks** — matches Paper **Table 2** & **Table F5**.
+> **57 applications** (26 Web, 18 SaaS, 13 Windows Desktop) · **6,871 recordings** (139.84 h) · **11,946 held-out tasks** — matches Paper **Table 2** & **Table F2**.
 
 | Rank | Model | Native Harness | TaskPass (%) [95% CI] | FuncPass (%) [95% CI] | Web (26) | SaaS (18) | Desktop (13) | Plan. (15) | Data (7) | Fin. (5) | Cont. (10) | Dev. (14) | Calc. (6) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ All seven frontier agents are evaluated inside their official native coding harn
 
 ### Public Split (34 Applications)
 
-> **34 applications** (`release_split=public` in [`staging/APP_INDEX.tsv`](staging/APP_INDEX.tsv): 22 Web, 5 SaaS, 7 Windows Desktop) · **3,665 recordings** · **6,976 held-out tasks** — macro-averaged over the exact per-application scores from Paper **Tables F1–F2** (rank order identical to the full suite, Kendall's $\tau = 1.000$).
+> **34 applications** (`release_split=public` in [`staging/APP_INDEX.tsv`](staging/APP_INDEX.tsv): 22 Web, 5 SaaS, 7 Windows Desktop) · **3,665 recordings** · **6,976 held-out tasks** — macro-averaged over the exact per-application scores from Paper **Tables F3–F4** (rank order identical to the full suite, Kendall's $\tau = 1.000$).
 
 | Rank | Model | Native Harness | TaskPass (%) [95% CI] | FuncPass (%) [95% CI] | Web (22) | SaaS (5) | Desktop (7) | Plan. (6) | Data (5) | Fin. (3) | Cont. (4) | Dev. (13) | Calc. (3) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ Each released application package (`staging/<app>/`) is self-contained for both 
 
 ## Evaluated Native Coding Agents
 
-MontageBench evaluates each frontier LLM inside its **official native coding harness** under a unified alignment protocol (`A1`–`A10`): single-model lock, highest supported reasoning effort, native context compaction, maximum 8 concurrent subagents at nesting depth 1, offline isolation, and a 48-hour wall-clock budget. Sanitized configuration templates, exact harness settings, and launch scripts are provided in [`config/agents/`](config/agents/) and documented in [`docs/EVALUATION.md`](docs/EVALUATION.md).
+MontageBench evaluates each frontier LLM inside its **official native coding harness** under a unified alignment protocol: single-model lock, highest supported reasoning effort, native context compaction, maximum 8 concurrent subagents at nesting depth 1, offline isolation, and a 48-hour wall-clock budget. Sanitized configuration templates, exact harness settings, and launch scripts are provided in [`config/agents/`](config/agents/) and documented in [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
 ---
 
