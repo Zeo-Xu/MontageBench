@@ -100,7 +100,7 @@ See **[`docs/EVALUATION.md`](docs/EVALUATION.md)** for full instructions.
 1. **Prepare isolated Windows VMs** (`1280 × 800`, 100% DPI, pinned Edge):
    - **Build VM** ([`config/vm_build/`](config/vm_build/)): offline except model API & package mirrors; WebView2 CDP 9333 policy absent.
    - **Replay VM** ([`config/vm_replay/`](config/vm_replay/)): zero external network, zero LLM credentials; WebView2 CDP 9333 policy enabled.
-2. **Download the dataset** from Hugging Face into `staging/` and mount **only** `videos/`, `brief/TASK.md`, and `view/REPLICA_VIEW.tsv` read-only on your Build VM.
+2. **[Download the dataset](docs/DATA_USE_AGREEMENT.md#download)** from Hugging Face into `staging/` and mount **only** `videos/`, `brief/TASK.md`, and `view/REPLICA_VIEW.tsv` read-only on your Build VM.
 3. **Run an agent build**: fill `<API-URL>` and `<API-KEY>` in [`config/agents/`](config/agents/) and launch via [`eval/runner/build_watchdog.py`](eval/runner/build_watchdog.py) (or [`config/agents/run_agent_guest.template.py`](config/agents/run_agent_guest.template.py)).
 4. **Run deterministic replay & aggregate scores** on your Replay VM:
    ```bash
