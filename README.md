@@ -2,7 +2,7 @@
 
 **MontageBench** is an open-source benchmark for evaluating whether autonomous coding agents can infer the full interactive model of a closed-source software application solely from silent screen recordings and rebuild it as a runnable program (**Video2App**).
 
-> **Links**: Paper (arXiv: coming soon) · [Dataset — Public Split (34 Apps)](https://huggingface.co/datasets/Hsuchow/MontageBench-Public) · [Dataset — Research Split (23 Apps, Gated)](https://huggingface.co/datasets/Hsuchow/MontageBench-Research) · [Evaluation Guide](docs/EVALUATION.md)
+> **Links**: [Paper (arXiv)](https://arxiv.org/abs/2612.49163) · [Dataset — Public Split (34 Apps)](https://huggingface.co/datasets/Hsuchow/MontageBench-Public) · [Dataset — Research Split (23 Apps, Gated)](https://huggingface.co/datasets/Hsuchow/MontageBench-Research) · [Evaluation Guide](docs/EVALUATION.md)
 
 ---
 
@@ -131,10 +131,13 @@ For authoring new benchmark apps and drivers, see [`montage_forge/README.md`](mo
 ## Citation
 
 ```bibtex
-@article{montagebench2026,
-  title   = {MontageBench: Can Agents Recreate Applications from Screen Recordings Alone?},
-  author  = {MontageBench Authors},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@misc{xu2026montagebenchagentsrecreateapplications,
+  title         = {MontageBench: Can Agents Recreate Applications from Screen Recordings Alone?},
+  author        = {Zhou Xu and Hanlei Li and Bowen Zhou and Wanli Li and Hong Li and Yunyao Yu and Wei Chen and Haoyue Zhang and Jiahao Wang and Jingyu Xiao and Haoqian Wang},
+  year          = {2026},
+  eprint        = {2612.49163},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2612.49163}
 }
 ```
